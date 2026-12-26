@@ -1,0 +1,6561 @@
+{
+ "aLire": "Fichier des questions du questionnaire Trouver le bon artisan. Voir le GUIDE pour savoir comment le modifier. Ne pas changer les identifiants (id) des questions existantes. Chaque question a un niveau : essentielle (l'envoi est bloqué tant qu'elle manque), utile (« Je ne sais pas » accepté, compté dans l'e-mail) ou facultative (jamais bloquante).",
+ "budgetMinimum": 2000,
+ "photosMaximum": 20,
+ "communes": [
+  "Blegny",
+  "Visé",
+  "Dalhem",
+  "Herve",
+  "Soumagne",
+  "Fléron",
+  "Beyne-Heusay",
+  "Liège",
+  "Herstal",
+  "Oupeye",
+  "Juprelle",
+  "Bassenge",
+  "Ans",
+  "Chaudfontaine",
+  "Trooz",
+  "Olne",
+  "Aubel",
+  "Thimister-Clermont",
+  "Welkenraedt",
+  "Pepinster"
+ ],
+ "textes": {
+  "accroche": "Décrivez votre projet en quelques minutes. Plus vous êtes précis, plus l'estimation de l'artisan sera juste, sans que personne ne se déplace pour rien.",
+  "duree": "Comptez 10 à 20 minutes, avec un mètre et votre téléphone. Plus votre dossier est précis, plus l'estimation sera juste, sans que personne ne se déplace pour rien.",
+  "sortiePolie": "Merci pour votre confiance. PILOTE se concentre sur les projets de rénovation à partir de 2 000 €. Pour un dépannage ou une petite réparation, le plus rapide est de contacter directement un artisan de votre commune. Si vous avez un projet de rénovation plus tard, nous serons là.",
+  "sortieZone": "Merci pour votre confiance. Pour pouvoir vous accompagner sérieusement, PILOTE travaille uniquement avec des artisans de Blegny, de ses alentours et de la région liégeoise. Votre commune est un peu trop éloignée pour le moment. Si vous avez un projet dans notre zone plus tard, nous serons là.",
+  "plusieursMetiers": "Votre projet touche plusieurs métiers. La coordination de chantier pourrait vous faire gagner beaucoup de temps.",
+  "gratuit": "Gratuit pour vous, l'artisan rémunère PILOTE si vous signez son devis.",
+  "confirmationTitre": "Merci, votre projet est bien envoyé.",
+  "confirmation": "Merci. Timmy vous recontacte dans les meilleurs délais pour faire le point.",
+  "photosPlusTard": "Pas de photo sous la main ? Continuez, vous pourrez les envoyer plus tard par WhatsApp. Votre dossier sera simplement noté incomplet en attendant."
+ },
+ "etape0": [
+  {
+   "id": "besoin",
+   "type": "choix",
+   "titre": "De quoi avez-vous besoin ?",
+   "options": [
+    {
+     "v": "Rénover ou transformer",
+     "l": "Rénover ou transformer",
+     "d": "Une pièce ou une partie de la maison"
+    },
+    {
+     "v": "Améliorer le confort ou l'énergie",
+     "l": "Améliorer le confort ou l'énergie",
+     "d": "Isolation, chauffage, panneaux solaires, châssis..."
+    },
+    {
+     "v": "Dépannage",
+     "l": "Une réparation urgente ou un dépannage",
+     "d": "Fuite, débouchage, panne, robinet, prise...",
+     "sortie": "sortiePolie"
+    }
+   ],
+   "niveau": "essentielle"
+  },
+  {
+   "id": "budget_2000",
+   "type": "choix",
+   "titre": "Votre budget est-il d'au moins 2 000 € ?",
+   "aide": "Pour l'ensemble des travaux.",
+   "options": [
+    {
+     "v": "Oui",
+     "l": "Oui"
+    },
+    {
+     "v": "Non",
+     "l": "Non",
+     "sortie": "sortiePolie"
+    },
+    {
+     "v": "Je ne sais pas encore",
+     "l": "Je ne sais pas encore"
+    }
+   ],
+   "niveau": "essentielle"
+  },
+  {
+   "id": "commune",
+   "type": "commune",
+   "titre": "Où se situe le bien ?",
+   "aide": "Choisissez la commune.",
+   "autre": "Autre commune",
+   "sortieAutre": "sortieZone",
+   "niveau": "essentielle"
+  }
+ ],
+ "metiers": [
+  {
+   "id": "renovation_complete",
+   "libelle": "Rénovation complète d'une maison",
+   "icone": "renovation_complete",
+   "exemple": "Par exemple : maison des années 60 achetée récemment, tout est à refaire avant d'emménager.",
+   "aides": [
+    "Quelles pièces sont concernées ?",
+    "Quand souhaitez-vous emménager ?"
+   ],
+   "questions": [
+    {
+     "id": "ren_postes",
+     "type": "multi",
+     "titre": "Quels postes sont à prévoir ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Toiture",
+      "Châssis",
+      "Isolation",
+      "Électricité",
+      "Chauffage",
+      "Plomberie",
+      "Salle de bain",
+      "Cuisine",
+      "Sols",
+      "Plafonnage et peinture",
+      "Façade",
+      "Abords extérieurs"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "ren_etat",
+     "type": "choix",
+     "titre": "Dans quel état est la maison ?",
+     "options": [
+      "Habitable, à moderniser",
+      "Peu habitable",
+      "Inhabitable, tout est à refaire"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "ren_occupe",
+     "type": "choix",
+     "titre": "La maison est-elle habitée ?",
+     "options": [
+      "Oui, on y vit",
+      "Non, elle est vide"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ren_surface",
+     "type": "nombre",
+     "titre": "Surface habitable approximative (m²)",
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "ren_niveaux",
+     "type": "choix",
+     "titre": "Nombre de niveaux",
+     "options": [
+      "Plain-pied",
+      "Rez et 1 étage",
+      "Rez et 2 étages ou plus"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ren_archi",
+     "type": "choix",
+     "titre": "Un architecte est-il impliqué ?",
+     "options": [
+      "Oui",
+      "Non",
+      "Pas encore, mais il en faudra un"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ren_emmenager",
+     "type": "choix",
+     "titre": "Date d'emménagement souhaitée",
+     "options": [
+      "Moins de 3 mois",
+      "3 à 6 mois",
+      "6 à 12 mois",
+      "Pas de date"
+     ],
+     "niveau": "facultative"
+    }
+   ],
+   "message": "Une rénovation complète implique de nombreux métiers. La coordination de chantier peut vous faire gagner du temps et éviter les mauvaises surprises.",
+   "mesures": {
+    "schema": "surface",
+    "titre": "La surface habitable",
+    "champs": [
+     {
+      "id": "surface",
+      "l": "Surface",
+      "u": "m²"
+     },
+     {
+      "id": "longueur",
+      "l": "ou longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "et largeur",
+      "u": "m"
+     }
+    ],
+    "auMoins": 1,
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "facade",
+     "l": "La façade avant",
+     "picto": "facade",
+     "obligatoire": true
+    },
+    {
+     "id": "pieces",
+     "l": "Chaque pièce principale",
+     "picto": "piece",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "technique",
+     "l": "La chaudière et le tableau électrique",
+     "picto": "tableau"
+    }
+   ],
+   "categorie": "Rénovation globale",
+   "motsCles": [
+    "maison",
+    "tout",
+    "refaire",
+    "renovation",
+    "totale"
+   ]
+  },
+  {
+   "id": "extension",
+   "libelle": "Ouverture de mur, extension, véranda",
+   "icone": "extension",
+   "exemple": "Par exemple : ouvrir le mur entre la cuisine et le séjour pour avoir une grande pièce de vie.",
+   "aides": [
+    "Quel est le résultat que vous imaginez ?",
+    "Un architecte est-il déjà impliqué ?"
+   ],
+   "message": "Ce type de projet implique souvent plusieurs métiers. La coordination de chantier peut vous intéresser.",
+   "questions": [
+    {
+     "id": "ext_besoin",
+     "type": "choix",
+     "titre": "De quoi avez-vous besoin ?",
+     "options": [
+      "Abattre une cloison",
+      "Ouvrir un mur porteur",
+      "Extension",
+      "Véranda",
+      "Aménagement des combles",
+      "Agrandir une ouverture (porte, baie)",
+      "Créer une trémie d'escalier",
+      "Surélévation"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "ext_permis",
+     "type": "choix",
+     "titre": "Permis d'urbanisme",
+     "options": [
+      "Déjà obtenu",
+      "À demander",
+      "Je ne sais pas si c'est nécessaire"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ext_archi",
+     "type": "choix",
+     "titre": "Un architecte ou un ingénieur est-il déjà impliqué ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ext_usage",
+     "type": "choix",
+     "titre": "À quoi servira l'espace ?",
+     "options": [
+      "Séjour ou cuisine plus grande",
+      "Chambre",
+      "Salle de bain",
+      "Bureau",
+      "Garage",
+      "Autre"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ext_structure",
+     "type": "choix",
+     "titre": "Type de construction souhaité",
+     "options": [
+      "Maçonnerie classique",
+      "Ossature bois",
+      "Structure acier et verre",
+      "À conseiller"
+     ],
+     "si": {
+      "q": "ext_besoin",
+      "egal": [
+       "Extension",
+       "Véranda"
+      ]
+     },
+     "niveau": "utile"
+    },
+    {
+     "id": "ext_etat",
+     "type": "choix",
+     "titre": "Jusqu'où va le projet ?",
+     "options": [
+      "Gros œuvre seulement (fermé, couvert)",
+      "Clé sur porte (finitions comprises)",
+      "À discuter"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "ext_plans",
+     "type": "choix",
+     "titre": "Avez-vous déjà des plans ?",
+     "options": [
+      "Oui",
+      "Une esquisse",
+      "Non"
+     ],
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "ouverture",
+    "titre": "Les dimensions de l'ouverture ou de l'extension souhaitée",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur ou largeur",
+      "u": "m"
+     },
+     {
+      "id": "profondeur",
+      "l": "Profondeur",
+      "u": "m"
+     },
+     {
+      "id": "hauteur",
+      "l": "Hauteur",
+      "u": "m"
+     }
+    ],
+    "auMoins": 1,
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "zone",
+     "l": "Le mur ou la zone concernée",
+     "picto": "mur",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "facade",
+     "l": "La façade, si c'est une extension",
+     "picto": "facade"
+    }
+   ],
+   "categorie": "Rénovation globale",
+   "motsCles": [
+    "agrandissement",
+    "veranda",
+    "mur",
+    "porteur",
+    "ouverture"
+   ]
+  },
+  {
+   "id": "combles",
+   "libelle": "Aménagement des combles",
+   "icone": "combles",
+   "exemple": "Par exemple : transformer le grenier en chambre avec une salle de douche et une fenêtre de toit.",
+   "aides": [
+    "À quoi servira la pièce ?",
+    "Peut-on se tenir debout dans le grenier ?"
+   ],
+   "questions": [
+    {
+     "id": "com_usage",
+     "type": "choix",
+     "titre": "À quoi servira l'espace ?",
+     "options": [
+      "Chambre",
+      "Chambre et salle de bain",
+      "Bureau",
+      "Salle de jeux",
+      "Rangement"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "com_hauteur",
+     "type": "choix",
+     "titre": "Peut-on se tenir debout au centre du grenier ?",
+     "options": [
+      "Oui, largement",
+      "Juste",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "com_acces",
+     "type": "choix",
+     "titre": "Comment accède-t-on au grenier ?",
+     "options": [
+      "Escalier fixe",
+      "Escalier escamotable",
+      "Trappe seulement",
+      "Pas d'accès"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "com_plancher",
+     "type": "choix",
+     "titre": "Y a-t-il un plancher solide ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "com_charpente",
+     "type": "choix",
+     "titre": "Type de charpente",
+     "options": [
+      "Fermettes (bois en W)",
+      "Charpente traditionnelle (grosses poutres)"
+     ],
+     "nsp": true,
+     "aide": "Les fermettes en W rendent l'aménagement plus complexe.",
+     "niveau": "utile"
+    },
+    {
+     "id": "com_travaux",
+     "type": "multi",
+     "titre": "Travaux à prévoir",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Isolation",
+      "Fenêtre de toit",
+      "Lucarne",
+      "Escalier",
+      "Plancher",
+      "Plafonnage",
+      "Électricité",
+      "Chauffage",
+      "Point d'eau"
+     ],
+     "niveau": "essentielle"
+    }
+   ],
+   "message": "Ce type de projet implique souvent plusieurs métiers. La coordination de chantier peut vous intéresser.",
+   "mesures": {
+    "schema": "zone",
+    "titre": "Les dimensions du grenier au sol",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "m"
+     }
+    ],
+    "auMoins": 1,
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "combles",
+     "l": "L'intérieur du grenier",
+     "picto": "combles",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "acces",
+     "l": "L'accès actuel (trappe, escalier)",
+     "picto": "porte"
+    },
+    {
+     "id": "toit",
+     "l": "Le toit vu de l'extérieur",
+     "picto": "toit"
+    }
+   ],
+   "categorie": "Rénovation globale",
+   "motsCles": [
+    "grenier",
+    "mansarde",
+    "chambre"
+   ]
+  },
+  {
+   "id": "cave_garage",
+   "libelle": "Cave, garage, buanderie",
+   "icone": "cave_garage",
+   "exemple": "Par exemple : transformer le garage en bureau, ou assainir et aménager la cave en buanderie.",
+   "aides": [
+    "Quelle pièce est concernée ?",
+    "Quel usage imaginez-vous ?"
+   ],
+   "questions": [
+    {
+     "id": "cav_piece",
+     "type": "choix",
+     "titre": "Quelle pièce ?",
+     "options": [
+      "Cave",
+      "Garage",
+      "Buanderie",
+      "Sous-sol complet"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "cav_projet",
+     "type": "choix",
+     "titre": "Que souhaitez-vous ?",
+     "options": [
+      "Transformer en pièce habitable",
+      "Aménager une buanderie",
+      "Assainir et rafraîchir",
+      "Créer du rangement",
+      "Atelier"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "cav_humide",
+     "type": "choix",
+     "titre": "La pièce est-elle humide ?",
+     "options": [
+      "Non",
+      "Un peu",
+      "Oui, beaucoup"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "cav_hauteur",
+     "type": "choix",
+     "titre": "Hauteur sous plafond",
+     "options": [
+      "Moins de 2 m",
+      "2 à 2,5 m",
+      "Plus de 2,5 m"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "cav_lumiere",
+     "type": "choix",
+     "titre": "Y a-t-il une fenêtre ou un soupirail ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "cav_travaux",
+     "type": "multi",
+     "titre": "Travaux envisagés",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Isolation",
+      "Sol",
+      "Électricité",
+      "Arrivée et évacuation d'eau",
+      "Chauffage",
+      "Porte de garage",
+      "Peinture"
+     ],
+     "obligatoire": false,
+     "niveau": "essentielle"
+    }
+   ],
+   "mesures": {
+    "schema": "zone",
+    "titre": "Les dimensions de la pièce",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "m"
+     }
+    ],
+    "auMoins": 1,
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "piece",
+     "l": "La pièce sous plusieurs angles",
+     "picto": "piece",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "sol",
+     "l": "Le sol",
+     "picto": "sol"
+    },
+    {
+     "id": "humidite",
+     "l": "Les traces d'humidité, s'il y en a",
+     "picto": "mur"
+    }
+   ],
+   "categorie": "Rénovation globale",
+   "motsCles": [
+    "sous-sol",
+    "buanderie",
+    "atelier"
+   ]
+  },
+  {
+   "id": "adaptation",
+   "libelle": "Adapter la maison (mobilité réduite)",
+   "icone": "adaptation",
+   "exemple": "Par exemple : remplacer la baignoire par une douche de plain-pied avec barres d'appui, et installer une rampe à l'entrée.",
+   "aides": [
+    "Pour qui et pour quels gestes ?",
+    "Quelles pièces sont concernées ?"
+   ],
+   "questions": [
+    {
+     "id": "ada_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Douche de plain-pied",
+      "Barres d'appui",
+      "WC surélevé",
+      "Rampe d'accès",
+      "Élargir des portes",
+      "Monte-escalier",
+      "Chambre au rez-de-chaussée"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "ada_urgence",
+     "type": "choix",
+     "titre": "Y a-t-il une date à respecter (retour d'hôpital par exemple) ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ada_zones",
+     "type": "multi",
+     "titre": "Quelles zones sont concernées ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Entrée de la maison",
+      "Salle de bain",
+      "WC",
+      "Escalier",
+      "Chambre au rez",
+      "Cuisine",
+      "Portes intérieures"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "ada_personne",
+     "type": "choix",
+     "titre": "Pour qui sont ces travaux ?",
+     "options": [
+      "Moi-même",
+      "Un proche qui vit avec moi",
+      "Un parent âgé"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ada_ergo",
+     "type": "choix",
+     "titre": "Un ergothérapeute a-t-il donné des recommandations ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    }
+   ],
+   "photos": [
+    {
+     "id": "zone",
+     "l": "Chaque zone à adapter",
+     "picto": "piece",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "entree",
+     "l": "L'entrée de la maison",
+     "picto": "porte"
+    }
+   ],
+   "categorie": "Rénovation globale",
+   "motsCles": [
+    "pmr",
+    "handicap",
+    "senior",
+    "age",
+    "monte-escalier",
+    "douche",
+    "plain-pied"
+   ]
+  },
+  {
+   "id": "sdb",
+   "libelle": "Salle de bain",
+   "icone": "sdb",
+   "exemple": "Par exemple : remplacer la baignoire par une douche à l'italienne, nouveau meuble double vasque, carrelage du sol au plafond.",
+   "aides": [
+    "Douche ou baignoire ?",
+    "On garde l'emplacement des arrivées d'eau ?",
+    "Qu'est-ce qui vous gêne le plus aujourd'hui ?"
+   ],
+   "questions": [
+    {
+     "id": "sdb_ampleur",
+     "type": "choix",
+     "titre": "Rénovation complète ou partielle ?",
+     "options": [
+      {
+       "v": "Complète",
+       "l": "Rénovation complète",
+       "d": "On refait toute la pièce"
+      },
+      {
+       "v": "Partielle",
+       "l": "Rénovation partielle",
+       "d": "Ex. remplacer la baignoire par une douche"
+      }
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "sdb_arrivees",
+     "type": "choix",
+     "titre": "On garde l'emplacement actuel des arrivées d'eau et des évacuations ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "sdb_elements",
+     "type": "multi",
+     "titre": "Quels éléments souhaitez-vous ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      {
+       "v": "Douche à l'italienne",
+       "icone": "douche"
+      },
+      {
+       "v": "Douche avec bac",
+       "icone": "douche"
+      },
+      {
+       "v": "Baignoire",
+       "icone": "baignoire"
+      },
+      {
+       "v": "Meuble lavabo simple",
+       "icone": "lavabo"
+      },
+      {
+       "v": "Meuble lavabo double",
+       "icone": "lavabo"
+      },
+      {
+       "v": "WC suspendu",
+       "icone": "wc"
+      },
+      {
+       "v": "WC posé",
+       "icone": "wc"
+      },
+      {
+       "v": "Sèche-serviettes",
+       "icone": "radiateur"
+      },
+      {
+       "v": "Niche murale",
+       "icone": "niche"
+      },
+      {
+       "v": "Miroir éclairé",
+       "icone": "miroir"
+      },
+      {
+       "v": "Douche et baignoire",
+       "icone": "baignoire"
+      },
+      {
+       "v": "Paroi de douche vitrée",
+       "icone": "douche"
+      },
+      {
+       "v": "Colonne de rangement",
+       "icone": "niche"
+      },
+      {
+       "v": "Bidet",
+       "icone": "wc"
+      }
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "sdb_carrelage",
+     "type": "choix",
+     "titre": "Carrelage des murs",
+     "options": [
+      "Toute hauteur",
+      "Seulement la zone douche",
+      "Mi-hauteur",
+      "Pas de carrelage"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "sdb_ventilation",
+     "type": "choix",
+     "titre": "La pièce a-t-elle une fenêtre ou une ventilation ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "sdb_etage",
+     "type": "choix",
+     "titre": "À quel niveau se trouve la salle de bain ?",
+     "options": [
+      "Rez-de-chaussée",
+      "Étage",
+      "Sous les combles",
+      "Cave ou sous-sol"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "sdb_usage",
+     "type": "choix",
+     "titre": "La salle de bain doit-elle rester utilisable pendant les travaux ?",
+     "options": [
+      "Oui, c'est la seule de la maison",
+      "Non, il y en a une autre"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "sdb_plus",
+     "type": "multi",
+     "titre": "Autre chose à prévoir dans la salle de bain ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Chauffage par le sol",
+      "Nouvel éclairage ou spots",
+      "Extracteur d'air",
+      "Remplacement de la porte",
+      "Remplacement de la fenêtre",
+      "Aménagement pour personne à mobilité réduite",
+      "Rien de plus"
+     ],
+     "obligatoire": false,
+     "niveau": "facultative"
+    },
+    {
+     "id": "sdb_eau_chaude",
+     "type": "choix",
+     "titre": "Comment est produite l'eau chaude ?",
+     "options": [
+      "Chaudière",
+      "Boiler électrique",
+      "Pompe à chaleur",
+      "Chauffe-eau au gaz"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "sdb_demolir",
+     "type": "multi",
+     "titre": "Que faut-il retirer avant les travaux ?",
+     "aide": "Le démontage et l'évacuation comptent dans le prix.",
+     "options": [
+      "Ancien carrelage des murs",
+      "Ancien carrelage du sol",
+      "Baignoire ou douche",
+      "Meubles et sanitaires",
+      "Une cloison",
+      "Rien"
+     ],
+     "obligatoire": false,
+     "niveau": "utile"
+    },
+    {
+     "id": "sdb_plancher",
+     "type": "choix",
+     "titre": "Le sol de la salle de bain est-il en béton ou en plancher bois ?",
+     "options": [
+      "Béton ou carrelage sur dalle",
+      "Plancher en bois"
+     ],
+     "nsp": true,
+     "aide": "Important pour une douche à l'italienne.",
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "piece",
+    "titre": "Les dimensions de la salle de bain",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "m"
+     },
+     {
+      "id": "hauteur",
+      "l": "Hauteur sous plafond",
+      "u": "m"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "porte",
+     "l": "La pièce depuis la porte",
+     "picto": "porte",
+     "obligatoire": true
+    },
+    {
+     "id": "mur",
+     "l": "Chaque mur",
+     "aide": "Une photo par mur, de face.",
+     "picto": "mur",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "sol",
+     "l": "Le sol",
+     "picto": "sol"
+    },
+    {
+     "id": "plafond",
+     "l": "Le plafond",
+     "picto": "plafond"
+    },
+    {
+     "id": "eau",
+     "l": "Les arrivées d'eau sous le lavabo",
+     "picto": "eau"
+    }
+   ],
+   "categorie": "Pièces et intérieur",
+   "motsCles": [
+    "douche",
+    "baignoire",
+    "wc",
+    "toilette",
+    "lavabo",
+    "vasque",
+    "carrelage",
+    "italienne"
+   ]
+  },
+  {
+   "id": "cuisine",
+   "libelle": "Cuisine",
+   "icone": "cuisine",
+   "exemple": "Par exemple : la cuisine est commandée, il faut la placer, déplacer l'évier et ajouter des prises.",
+   "aides": [
+    "La cuisine est-elle déjà choisie ?",
+    "Faut-il déplacer l'évier ou la plaque ?",
+    "Quels travaux autour : crédence, sol, peinture ?"
+   ],
+   "questions": [
+    {
+     "id": "cui_choisie",
+     "type": "choix",
+     "titre": "La cuisine est-elle déjà choisie chez un cuisiniste ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "cui_perimetre",
+     "type": "choix",
+     "titre": "Il faut seulement la placer, ou aussi les travaux autour ?",
+     "si": {
+      "q": "cui_choisie",
+      "egal": [
+       "Oui"
+      ]
+     },
+     "options": [
+      "Seulement la placer",
+      "La placer et faire les travaux autour"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "cui_travaux",
+     "type": "multi",
+     "titre": "Quels travaux autour de la cuisine ?",
+     "aide": "Plusieurs choix possibles.",
+     "obligatoire": false,
+     "options": [
+      "Démontage de l'ancienne cuisine",
+      "Déplacement des arrivées d'eau",
+      "Électricité (prises, éclairage, plaque à induction)",
+      "Crédence",
+      "Carrelage du sol",
+      "Peinture",
+      "Plafond ou éclairage",
+      "Remplacement de la fenêtre",
+      "Raccordement de l'électroménager"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "cui_hotte",
+     "type": "choix",
+     "titre": "La hotte évacuera-t-elle vers l'extérieur ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "cui_forme",
+     "type": "choix",
+     "titre": "Quelle forme de cuisine imaginez-vous ?",
+     "options": [
+      "Linéaire (un seul mur)",
+      "En L",
+      "En U",
+      "Avec îlot",
+      "Parallèle (deux murs face à face)"
+     ],
+     "nsp": true,
+     "niveau": "facultative"
+    },
+    {
+     "id": "cui_electros",
+     "type": "multi",
+     "titre": "Quels électroménagers prévoir ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Plaque à induction",
+      "Plaque au gaz",
+      "Four",
+      "Four combiné micro-ondes",
+      "Lave-vaisselle",
+      "Frigo encastré",
+      "Frigo américain",
+      "Je garde les miens"
+     ],
+     "obligatoire": false,
+     "niveau": "utile"
+    },
+    {
+     "id": "cui_plan",
+     "type": "choix",
+     "titre": "Plan de travail souhaité",
+     "options": [
+      "Stratifié",
+      "Bois massif",
+      "Pierre ou quartz",
+      "Céramique",
+      "À discuter"
+     ],
+     "nsp": true,
+     "niveau": "facultative"
+    },
+    {
+     "id": "cui_ouvrir",
+     "type": "choix",
+     "titre": "Faut-il ouvrir un mur pour agrandir ou ouvrir la cuisine ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "cui_gaz",
+     "type": "choix",
+     "titre": "Y a-t-il une arrivée de gaz dans la cuisine ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "cui_metres",
+     "type": "nombre",
+     "titre": "Longueur totale de meubles bas souhaitée (en mètres)",
+     "nsp": true,
+     "aide": "Approximatif. Vous pourrez préciser par mur plus loin.",
+     "niveau": "utile"
+    },
+    {
+     "id": "cui_niveau",
+     "type": "choix",
+     "titre": "Niveau de gamme des meubles",
+     "options": [
+      "Entrée de gamme",
+      "Milieu de gamme",
+      "Haut de gamme"
+     ],
+     "nsp": true,
+     "si": {
+      "q": "cui_choisie",
+      "egal": [
+       "Non"
+      ]
+     },
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "murs",
+    "titre": "Les murs à équiper",
+    "repetable": true,
+    "element": "Mur",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur du mur",
+      "u": "m"
+     }
+    ],
+    "communs": [
+     {
+      "id": "hauteur",
+      "l": "Hauteur sous plafond",
+      "u": "m"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "actuelle",
+     "l": "La cuisine actuelle",
+     "picto": "piece",
+     "obligatoire": true
+    },
+    {
+     "id": "mur",
+     "l": "Chaque mur à équiper",
+     "picto": "mur",
+     "plusieurs": true
+    },
+    {
+     "id": "plan",
+     "l": "Le plan du cuisiniste, si vous l'avez",
+     "picto": "plan"
+    }
+   ],
+   "categorie": "Pièces et intérieur",
+   "motsCles": [
+    "ilot",
+    "plan",
+    "de",
+    "travail",
+    "electromenager",
+    "credence"
+   ]
+  },
+  {
+   "id": "sols",
+   "libelle": "Sols et carrelage",
+   "icone": "sols",
+   "exemple": "Par exemple : enlever la vieille moquette du séjour et poser du parquet, environ 35 m².",
+   "aides": [
+    "Quel revêtement souhaitez-vous ?",
+    "Faut-il enlever l'ancien sol ?"
+   ],
+   "questions": [
+    {
+     "id": "sol_revetement",
+     "type": "choix",
+     "titre": "Quel revêtement souhaitez-vous ?",
+     "options": [
+      "Carrelage",
+      "Parquet",
+      "Sol vinyle",
+      "Béton ciré",
+      "Pierre naturelle",
+      "Résine",
+      "Moquette",
+      "Stratifié",
+      "À conseiller"
+     ],
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "sol_enlever",
+     "type": "choix",
+     "titre": "Le sol actuel est-il à enlever ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "sol_actuel",
+     "type": "ligne",
+     "titre": "Quel est le sol actuel ?",
+     "si": {
+      "q": "sol_enlever",
+      "egal": [
+       "Oui"
+      ]
+     },
+     "exemple": "Ex. carrelage, moquette, lino",
+     "obligatoire": false,
+     "niveau": "utile"
+    },
+    {
+     "id": "sol_chape",
+     "type": "choix",
+     "titre": "Faut-il refaire la chape ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "sol_details",
+     "type": "groupe",
+     "titre": "Quelques détails",
+     "questions": [
+      {
+       "id": "sol_format",
+       "type": "choix",
+       "titre": "Format du carrelage, si vous le connaissez",
+       "options": [
+        "Petit",
+        "Moyen",
+        "Grand format (plus de 60 cm)"
+       ],
+       "nsp": true,
+       "si": {
+        "q": "sol_revetement",
+        "egal": [
+         "Carrelage"
+        ]
+       },
+       "niveau": "utile"
+      },
+      {
+       "id": "sol_plinthes",
+       "type": "choix",
+       "titre": "Plinthes à prévoir ?",
+       "options": [
+        "Oui",
+        "Non"
+       ],
+       "nsp": true,
+       "niveau": "utile"
+      },
+      {
+       "id": "sol_chauffage",
+       "type": "choix",
+       "titre": "Chauffage par le sol présent ?",
+       "options": [
+        "Oui",
+        "Non"
+       ],
+       "nsp": true,
+       "niveau": "utile"
+      }
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "sol_nbpieces",
+     "type": "choix",
+     "titre": "Combien de pièces sont concernées ?",
+     "options": [
+      "1",
+      "2 ou 3",
+      "4 ou plus",
+      "Toute la maison"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "sol_niveau",
+     "type": "choix",
+     "titre": "Les pièces sont-elles au même niveau ?",
+     "options": [
+      "Oui, rez seulement",
+      "Rez et étage",
+      "Étage seulement"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "sol_meubles",
+     "type": "choix",
+     "titre": "Les pièces seront-elles vides au moment des travaux ?",
+     "options": [
+      "Oui",
+      "Non, il faudra déplacer des meubles"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "sol_marches",
+     "type": "choix",
+     "titre": "Faut-il aussi habiller un escalier ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "sol_qualite",
+     "type": "choix",
+     "titre": "Gamme du revêtement",
+     "options": [
+      "Entrée de gamme",
+      "Milieu de gamme",
+      "Haut de gamme"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "piece",
+    "titre": "Les dimensions de chaque pièce",
+    "repetable": true,
+    "element": "Pièce",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "m"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "piece",
+     "l": "Chaque pièce, avec le sol bien visible",
+     "picto": "sol",
+     "obligatoire": true,
+     "plusieurs": true
+    }
+   ],
+   "categorie": "Pièces et intérieur",
+   "motsCles": [
+    "carrelage",
+    "parquet",
+    "vinyle",
+    "carreleur",
+    "sol"
+   ]
+  },
+  {
+   "id": "peinture",
+   "libelle": "Peinture, papier peint, enduits",
+   "icone": "peinture",
+   "exemple": "Par exemple : repeindre le séjour et le hall, quelques fissures à reboucher au plafond.",
+   "aides": [
+    "Quelles pièces sont concernées ?",
+    "Les pièces seront-elles vides ?"
+   ],
+   "questions": [
+    {
+     "id": "pei_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Plafonnage neuf",
+      "Réparation de fissures",
+      "Peinture seule",
+      "Papier peint à retirer",
+      "Nouvelle cloison",
+      "Faux plafond",
+      "Enduit décoratif ou béton ciré mural",
+      "Peinture des boiseries et portes",
+      "Pose de toile de verre"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "pei_surfaces",
+     "type": "choix",
+     "titre": "Les murs, les plafonds, ou les deux ?",
+     "options": [
+      "Les murs",
+      "Les plafonds",
+      "Les deux"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "pei_details",
+     "type": "groupe",
+     "titre": "Quelques détails",
+     "questions": [
+      {
+       "id": "pei_vides",
+       "type": "choix",
+       "titre": "Pièces vides pendant les travaux ?",
+       "options": [
+        "Oui",
+        "Non"
+       ],
+       "niveau": "utile"
+      },
+      {
+       "id": "pei_escalier",
+       "type": "choix",
+       "titre": "Cage d'escalier comprise ?",
+       "aide": "Cela a un gros impact sur le prix.",
+       "options": [
+        "Oui",
+        "Non"
+       ],
+       "niveau": "utile"
+      }
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "pei_pieces",
+     "type": "choix",
+     "titre": "Combien de pièces à traiter ?",
+     "options": [
+      "1",
+      "2 ou 3",
+      "4 à 6",
+      "Toute la maison"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "pei_etat",
+     "type": "choix",
+     "titre": "État actuel des murs",
+     "options": [
+      "Bon, juste à rafraîchir",
+      "Quelques trous et fissures",
+      "Très abîmés",
+      "Murs neufs, jamais peints"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "pei_couleurs",
+     "type": "choix",
+     "titre": "Couleurs",
+     "options": [
+      "Blanc partout",
+      "Quelques couleurs",
+      "À conseiller"
+     ],
+     "niveau": "facultative"
+    },
+    {
+     "id": "pei_ext",
+     "type": "choix",
+     "titre": "Faut-il aussi peindre à l'extérieur (façade, boiseries, châssis) ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "pei_hauts",
+     "type": "choix",
+     "titre": "Y a-t-il des plafonds hauts (plus de 3 m) ou une cage d'escalier ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "pei_vide",
+     "type": "choix",
+     "titre": "Les pièces seront-elles vidées ?",
+     "options": [
+      "Oui",
+      "Non, meubles à protéger"
+     ],
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "piece",
+    "titre": "Les dimensions de chaque pièce",
+    "repetable": true,
+    "element": "Pièce",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "m"
+     },
+     {
+      "id": "hauteur",
+      "l": "Hauteur",
+      "u": "m"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "piece",
+     "l": "Chaque pièce",
+     "picto": "piece",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "degats",
+     "l": "Gros plan des fissures ou des dégâts",
+     "picto": "fissure"
+    }
+   ],
+   "categorie": "Pièces et intérieur",
+   "motsCles": [
+    "peintre",
+    "papier",
+    "peint",
+    "murs"
+   ]
+  },
+  {
+   "id": "plafonnage",
+   "libelle": "Plafonnage, cloisons, faux plafonds",
+   "icone": "plafonnage",
+   "exemple": "Par exemple : replafonner trois chambres et créer une cloison pour faire un dressing.",
+   "aides": [
+    "Murs anciens ou neufs ?",
+    "Des fissures à réparer ?"
+   ],
+   "questions": [
+    {
+     "id": "pla_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Plafonnage des murs",
+      "Plafonnage des plafonds",
+      "Cloison en plaques de plâtre",
+      "Cloison en blocs",
+      "Faux plafond",
+      "Réparation de fissures",
+      "Enduit lisse avant peinture"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "pla_support",
+     "type": "choix",
+     "titre": "Sur quel support ?",
+     "options": [
+      "Briques ou blocs nus",
+      "Ancien plâtre abîmé",
+      "Plaques de plâtre",
+      "Je ne sais pas"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "pla_pieces",
+     "type": "choix",
+     "titre": "Nombre de pièces",
+     "options": [
+      "1",
+      "2 ou 3",
+      "4 ou plus",
+      "Toute la maison"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "pla_isolant",
+     "type": "choix",
+     "titre": "Faut-il intégrer une isolation (thermique ou acoustique) ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "pla_peinture",
+     "type": "choix",
+     "titre": "Faut-il aussi la peinture ensuite ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "piece",
+    "titre": "Les dimensions de chaque pièce",
+    "repetable": true,
+    "element": "Pièce",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "m"
+     },
+     {
+      "id": "hauteur",
+      "l": "Hauteur",
+      "u": "m"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "murs",
+     "l": "Les murs et plafonds concernés",
+     "picto": "mur",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "fissures",
+     "l": "Les fissures, s'il y en a",
+     "picto": "fissure"
+    }
+   ],
+   "categorie": "Pièces et intérieur",
+   "motsCles": [
+    "platre",
+    "plafonneur",
+    "gyproc",
+    "cloison",
+    "enduit"
+   ]
+  },
+  {
+   "id": "menuiserie",
+   "libelle": "Menuiserie intérieure, escalier, dressing",
+   "icone": "menuiserie",
+   "exemple": "Par exemple : remplacer les 6 portes intérieures et faire un dressing sur mesure sous la pente du toit.",
+   "aides": [
+    "Quels éléments sur mesure ?",
+    "Plutôt bois, laqué, mélaminé ?"
+   ],
+   "questions": [
+    {
+     "id": "men_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Portes intérieures",
+      "Escalier neuf ou rénové",
+      "Dressing ou placards sur mesure",
+      "Bibliothèque ou meuble intégré",
+      "Habillage de radiateur ou de mur",
+      "Parquet ou plancher bois",
+      "Cuisine en bois sur mesure",
+      "Lambris ou plafond en bois",
+      "Rangement sous escalier",
+      "Banquette ou coin bureau"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "men_portes",
+     "type": "nombre",
+     "titre": "Combien de portes intérieures ?",
+     "si": {
+      "q": "men_besoin",
+      "contient": [
+       "Portes intérieures"
+      ]
+     },
+     "min": 1,
+     "obligatoire": false,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "men_finition",
+     "type": "choix",
+     "titre": "Quelle finition vous plaît ?",
+     "options": [
+      "Bois naturel",
+      "Laqué",
+      "Mélaminé",
+      "À discuter"
+     ],
+     "niveau": "facultative"
+    },
+    {
+     "id": "men_essence",
+     "type": "choix",
+     "titre": "Essence ou matériau souhaité",
+     "options": [
+      "Chêne",
+      "Hêtre",
+      "Bois peint",
+      "Panneaux (MDF, multiplex)",
+      "À conseiller"
+     ],
+     "nsp": true,
+     "niveau": "facultative"
+    },
+    {
+     "id": "men_pose",
+     "type": "choix",
+     "titre": "Faut-il démonter l'existant ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "zone",
+    "titre": "Les dimensions de l'emplacement",
+    "aide": "Pour un dressing ou un meuble : largeur, hauteur et profondeur disponibles.",
+    "champs": [
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "cm"
+     },
+     {
+      "id": "hauteur",
+      "l": "Hauteur",
+      "u": "cm"
+     },
+     {
+      "id": "profondeur",
+      "l": "Profondeur",
+      "u": "cm"
+     }
+    ],
+    "auMoins": 1,
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "zone",
+     "l": "L'emplacement ou les éléments à remplacer",
+     "picto": "piece",
+     "obligatoire": true,
+     "plusieurs": true
+    }
+   ],
+   "categorie": "Pièces et intérieur",
+   "motsCles": [
+    "menuisier",
+    "portes",
+    "escalier",
+    "dressing",
+    "placard",
+    "bois"
+   ]
+  },
+  {
+   "id": "toiture",
+   "libelle": "Toiture",
+   "icone": "toiture",
+   "exemple": "Par exemple : quelques tuiles cassées et une tache d'humidité au plafond de la chambre, on voudrait en profiter pour isoler.",
+   "aides": [
+    "Depuis quand y a-t-il un problème ?",
+    "Avez-vous remarqué des traces d'humidité ?",
+    "Souhaitez-vous en profiter pour isoler ?"
+   ],
+   "questions": [
+    {
+     "id": "toi_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Réparer une fuite",
+      "Rénovation complète",
+      "Isolation de la toiture",
+      "Remplacement des gouttières",
+      "Fenêtres de toit (Velux)",
+      "Démoussage et traitement",
+      "Réparation de la cheminée",
+      "Changer quelques tuiles ou ardoises",
+      "Refaire un toit plat"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "toi_forme",
+     "type": "choix",
+     "titre": "Quelle est la forme du toit ?",
+     "illustre": true,
+     "options": [
+      {
+       "v": "Deux versants",
+       "icone": "toit2"
+      },
+      {
+       "v": "Quatre versants",
+       "icone": "toit4"
+      },
+      {
+       "v": "Toit plat",
+       "icone": "toitplat"
+      },
+      {
+       "v": "Mansardé",
+       "icone": "mansarde"
+      }
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "toi_couverture",
+     "type": "choix",
+     "titre": "Quelle est la couverture actuelle ?",
+     "options": [
+      "Tuiles",
+      "Ardoises",
+      "Roofing",
+      "EPDM",
+      {
+       "v": "Plaques ondulées",
+       "l": "Plaques ondulées",
+       "d": "Possible présence d'amiante, à signaler"
+      },
+      "Zinc",
+      "Bac acier",
+      "Chaume"
+     ],
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "toi_details",
+     "type": "groupe",
+     "titre": "Quelques détails sur la maison",
+     "questions": [
+      {
+       "id": "toi_etages",
+       "type": "choix",
+       "titre": "Nombre d'étages de la maison",
+       "aide": "Pour prévoir l'échafaudage.",
+       "options": [
+        "Rez seulement",
+        "1 étage",
+        "2 étages",
+        "3 étages ou plus"
+       ],
+       "niveau": "utile"
+      },
+      {
+       "id": "toi_cheminee",
+       "type": "choix",
+       "titre": "Présence d'une cheminée ?",
+       "options": [
+        "Oui",
+        "Non"
+       ],
+       "niveau": "utile"
+      },
+      {
+       "id": "toi_velux",
+       "type": "choix",
+       "titre": "Fenêtres de toit existantes ?",
+       "options": [
+        "Aucune",
+        "1",
+        "2",
+        "3 ou plus"
+       ],
+       "niveau": "utile"
+      },
+      {
+       "id": "toi_combles",
+       "type": "choix",
+       "titre": "Les combles sont-ils aménagés (pièce habitée) ?",
+       "options": [
+        "Oui",
+        "Non"
+       ],
+       "niveau": "utile"
+      }
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "toi_age",
+     "type": "choix",
+     "titre": "Quel âge a la toiture environ ?",
+     "options": [
+      "Moins de 15 ans",
+      "15 à 30 ans",
+      "Plus de 30 ans"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "toi_annexes",
+     "type": "multi",
+     "titre": "D'autres éléments à prévoir ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Lucarne",
+      "Corniche ou planches de rive",
+      "Rehausse de la cheminée ou démolition",
+      "Toit plat d'une annexe",
+      "Descentes d'eau",
+      "Ligne de vie ou crochets de sécurité",
+      "Rien de plus"
+     ],
+     "obligatoire": false,
+     "niveau": "utile"
+    },
+    {
+     "id": "toi_fuite",
+     "type": "choix",
+     "titre": "Y a-t-il une fuite visible en ce moment ?",
+     "options": [
+      "Oui, on bâche ou on met un seau",
+      "Des traces anciennes",
+      "Non"
+     ],
+     "si": {
+      "q": "toi_besoin",
+      "contient": [
+       "Réparer une fuite"
+      ]
+     },
+     "niveau": "utile"
+    },
+    {
+     "id": "toi_isolant",
+     "type": "choix",
+     "titre": "Type d'isolation souhaitée",
+     "options": [
+      "Par l'intérieur (sous les chevrons)",
+      "Par l'extérieur (sarking)",
+      "Sur le plancher du grenier",
+      "À conseiller"
+     ],
+     "si": {
+      "q": "toi_besoin",
+      "contient": [
+       "Isolation de la toiture",
+       "Rénovation complète"
+      ]
+     },
+     "niveau": "utile"
+    },
+    {
+     "id": "toi_pente",
+     "type": "choix",
+     "titre": "Quelle est la pente du toit ?",
+     "options": [
+      "Peu pentu",
+      "Pente moyenne",
+      "Très pentu"
+     ],
+     "nsp": true,
+     "aide": "La pente change la sécurité et l'échafaudage.",
+     "niveau": "utile"
+    },
+    {
+     "id": "toi_mitoyen",
+     "type": "choix",
+     "titre": "La maison est-elle mitoyenne ?",
+     "options": [
+      "Non, 4 façades",
+      "Mitoyenne d'un côté",
+      "Mitoyenne des deux côtés"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "toi_gouttieres",
+     "type": "choix",
+     "titre": "Type de gouttières actuelles",
+     "options": [
+      "Zinc pendantes",
+      "Corniche en bois avec gouttière",
+      "PVC",
+      "Gouttières encastrées"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "toi_echafaudage",
+     "type": "choix",
+     "titre": "Où peut se placer l'échafaudage ?",
+     "options": [
+      "Sur le trottoir",
+      "Dans le jardin",
+      "Des deux côtés",
+      "Accès difficile"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "maison",
+    "titre": "Les dimensions de la maison, vue du sol",
+    "aide": "Au mètre près, c'est suffisant.",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur de la maison",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur de la maison",
+      "u": "m"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "versant",
+     "l": "Chaque versant, depuis la rue ou le jardin",
+     "picto": "toit",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "combles",
+     "l": "L'intérieur des combles",
+     "picto": "combles"
+    },
+    {
+     "id": "humidite",
+     "l": "Les traces d'humidité au plafond, s'il y en a",
+     "picto": "plafond"
+    }
+   ],
+   "categorie": "Toiture, façade, ouvertures",
+   "motsCles": [
+    "toit",
+    "tuiles",
+    "ardoises",
+    "gouttiere",
+    "zinguerie",
+    "fuite",
+    "velux",
+    "corniche",
+    "cheminee",
+    "couvreur",
+    "roofing"
+   ]
+  },
+  {
+   "id": "charpente",
+   "libelle": "Charpente et structure bois",
+   "icone": "charpente",
+   "exemple": "Par exemple : poutres attaquées par des insectes, renforcer la charpente avant de rénover la toiture.",
+   "aides": [
+    "Avez-vous vu de la sciure ou des trous dans le bois ?",
+    "La toiture sera-t-elle refaite ?"
+   ],
+   "questions": [
+    {
+     "id": "chp_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Traitement contre les insectes ou champignons",
+      "Renforcer la charpente",
+      "Remplacer des poutres",
+      "Nouvelle charpente",
+      "Plancher en bois à renforcer",
+      "Structure pour une extension en bois"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "chp_signes",
+     "type": "multi",
+     "titre": "Avez-vous remarqué un de ces signes ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Des petits trous dans le bois",
+      "De la sciure",
+      "Du bois mou ou qui s'effrite",
+      "Un toit qui s'affaisse",
+      "Rien de particulier"
+     ],
+     "obligatoire": false,
+     "niveau": "utile"
+    },
+    {
+     "id": "chp_toiture",
+     "type": "choix",
+     "titre": "La couverture du toit sera-t-elle refaite en même temps ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "chp_acces",
+     "type": "choix",
+     "titre": "Le grenier est-il accessible ?",
+     "options": [
+      "Oui",
+      "Par une trappe",
+      "Non"
+     ],
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "zone",
+    "titre": "Les dimensions de la maison, vue du sol",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "m"
+     }
+    ],
+    "auMoins": 1,
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "charpente",
+     "l": "La charpente vue du grenier",
+     "picto": "combles",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "degats",
+     "l": "Les dégâts en gros plan",
+     "picto": "fissure"
+    }
+   ],
+   "categorie": "Toiture, façade, ouvertures",
+   "motsCles": [
+    "poutre",
+    "insectes",
+    "capricorne",
+    "vrillette"
+   ]
+  },
+  {
+   "id": "facade",
+   "libelle": "Façade",
+   "icone": "facade",
+   "exemple": "Par exemple : façade en briques noircie, quelques joints abîmés, on aimerait la nettoyer et la rejointoyer.",
+   "aides": [
+    "Qu'est-ce qui vous dérange : l'aspect, des fissures, l'humidité ?",
+    "Souhaitez-vous changer de couleur ou de matériau ?"
+   ],
+   "questions": [
+    {
+     "id": "fac_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Nettoyage",
+      "Rejointoyage",
+      "Crépi ou enduit",
+      "Isolation par l'extérieur",
+      "Réparation de fissures",
+      "Peinture",
+      "Sablage ou décapage",
+      "Remplacement de briques",
+      "Bardage",
+      "Hydrofuge"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "fac_materiau",
+     "type": "choix",
+     "titre": "Quel est le matériau actuel ?",
+     "options": [
+      "Brique",
+      "Pierre",
+      "Crépi",
+      "Bardage",
+      "Béton",
+      "Mélange de matériaux"
+     ],
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "fac_nombre",
+     "type": "groupe",
+     "titre": "Les façades concernées",
+     "questions": [
+      {
+       "id": "fac_nb",
+       "type": "choix",
+       "titre": "Nombre de façades concernées",
+       "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "niveau": "essentielle"
+      },
+      {
+       "id": "fac_etages",
+       "type": "choix",
+       "titre": "Nombre d'étages",
+       "options": [
+        "Rez seulement",
+        "1 étage",
+        "2 étages",
+        "3 étages ou plus"
+       ],
+       "niveau": "essentielle"
+      }
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "fac_acces",
+     "type": "multi",
+     "titre": "Comment accède-t-on aux façades ?",
+     "aide": "Plusieurs choix possibles.",
+     "obligatoire": false,
+     "options": [
+      "Trottoir devant la façade",
+      "Accès par le jardin",
+      "Façade mitoyenne d'un côté"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "fac_etat",
+     "type": "choix",
+     "titre": "Quel est l'état actuel de la façade ?",
+     "options": [
+      "Bon, simple entretien",
+      "Joints abîmés",
+      "Fissures ou briques cassées",
+      "Enduit qui se décolle",
+      "Traces d'humidité"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "fac_aspect",
+     "type": "choix",
+     "titre": "Quel aspect final souhaitez-vous ?",
+     "options": [
+      "Garder l'aspect actuel",
+      "Changer de couleur",
+      "Crépi blanc ou clair",
+      "Plaquettes de parement",
+      "Bardage bois ou composite",
+      "À conseiller"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "fac_plus",
+     "type": "multi",
+     "titre": "Autres éléments sur la façade ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Seuils de fenêtres",
+      "Corniche",
+      "Hydrofuge (protection contre la pluie)",
+      "Pignon mitoyen à protéger",
+      "Rien de plus"
+     ],
+     "obligatoire": false,
+     "niveau": "utile"
+    },
+    {
+     "id": "fac_ouvertures",
+     "type": "nombre",
+     "titre": "Nombre de fenêtres et portes sur les façades concernées",
+     "nsp": true,
+     "aide": "Pour déduire leur surface et prévoir les protections.",
+     "min": 0,
+     "niveau": "utile"
+    },
+    {
+     "id": "fac_trottoir",
+     "type": "choix",
+     "titre": "Faut-il une autorisation d'occuper le trottoir ?",
+     "options": [
+      "Oui, la façade donne sur la rue",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "facade",
+    "titre": "Les dimensions des façades",
+    "aide": "Approximatif, c'est suffisant.",
+    "repetable": true,
+    "element": "Façade",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     },
+     {
+      "id": "hauteur",
+      "l": "Hauteur",
+      "u": "m"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "facade",
+     "l": "Chaque façade entière",
+     "picto": "facade",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "fissure",
+     "l": "Gros plan des fissures, avec un objet à côté pour l'échelle",
+     "aide": "Une pièce de monnaie ou un mètre.",
+     "picto": "fissure"
+    }
+   ],
+   "categorie": "Toiture, façade, ouvertures",
+   "motsCles": [
+    "crepi",
+    "rejointoyage",
+    "brique",
+    "enduit",
+    "ravalement"
+   ]
+  },
+  {
+   "id": "isolation",
+   "libelle": "Isolation",
+   "icone": "isolation",
+   "exemple": "Par exemple : maison froide l'hiver, on voudrait isoler le grenier qui n'est pas habité.",
+   "aides": [
+    "Où sentez-vous le froid ou l'humidité ?",
+    "La zone à isoler est-elle habitée ?"
+   ],
+   "questions": [
+    {
+     "id": "iso_ou",
+     "type": "multi",
+     "titre": "Où faut-il isoler ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Toiture ou combles",
+      "Murs par l'intérieur",
+      "Murs par l'extérieur",
+      "Murs creux",
+      "Sol ou cave",
+      "Plafond de cave ou de garage",
+      "Isolation acoustique entre deux pièces",
+      "Toit plat"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "iso_acces",
+     "type": "choix",
+     "titre": "Les combles sont-ils accessibles ?",
+     "options": [
+      "Oui, facilement",
+      "Oui, par une trappe",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "iso_existante",
+     "type": "choix",
+     "titre": "Y a-t-il déjà une isolation ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "iso_but",
+     "type": "choix",
+     "titre": "Quel est votre objectif principal ?",
+     "options": [
+      "Réduire la facture de chauffage",
+      "Avoir moins chaud en été",
+      "Réduire le bruit",
+      "Obtenir un meilleur certificat PEB",
+      "Tout cela"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "iso_plancher",
+     "type": "choix",
+     "titre": "Le grenier doit-il rester accessible pour y ranger ?",
+     "options": [
+      "Oui, avec un plancher",
+      "Non"
+     ],
+     "si": {
+      "q": "iso_ou",
+      "contient": [
+       "Toiture ou combles"
+      ]
+     },
+     "niveau": "utile"
+    },
+    {
+     "id": "iso_murscreux",
+     "type": "choix",
+     "titre": "Savez-vous si vos murs ont un creux (une coulisse) ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "si": {
+      "q": "iso_ou",
+      "contient": [
+       "Murs creux",
+       "Murs par l'extérieur"
+      ]
+     },
+     "niveau": "utile"
+    },
+    {
+     "id": "iso_peb",
+     "type": "choix",
+     "titre": "Avez-vous un certificat PEB ou un audit énergétique ?",
+     "options": [
+      "Oui",
+      "Non",
+      "En cours"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "iso_materiau",
+     "type": "choix",
+     "titre": "Préférence de matériau",
+     "options": [
+      "Laine minérale",
+      "Fibre de bois ou matériaux naturels",
+      "Panneaux rigides (PIR)",
+      "Isolant insufflé",
+      "À conseiller"
+     ],
+     "niveau": "facultative"
+    },
+    {
+     "id": "iso_finition",
+     "type": "choix",
+     "titre": "Faut-il prévoir la finition après isolation ?",
+     "options": [
+      "Oui (plaques de plâtre, enduit, crépi)",
+      "Non, seulement l'isolant"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "surface",
+    "titre": "La surface à isoler",
+    "aide": "Indiquez la surface si vous la connaissez, sinon la longueur et la largeur de la zone.",
+    "champs": [
+     {
+      "id": "surface",
+      "l": "Surface",
+      "u": "m²"
+     },
+     {
+      "id": "longueur",
+      "l": "ou longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "et largeur",
+      "u": "m"
+     }
+    ],
+    "auMoins": 1,
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "zone",
+     "l": "La zone à isoler",
+     "picto": "combles",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "existante",
+     "l": "L'isolation existante, si elle est visible",
+     "picto": "isolant"
+    }
+   ],
+   "categorie": "Toiture, façade, ouvertures",
+   "motsCles": [
+    "isolant",
+    "laine",
+    "grenier",
+    "murs",
+    "creux",
+    "economie",
+    "energie",
+    "peb",
+    "acoustique",
+    "bruit"
+   ]
+  },
+  {
+   "id": "chassis",
+   "libelle": "Châssis et portes",
+   "icone": "chassis",
+   "exemple": "Par exemple : remplacer les 8 fenêtres en simple vitrage par du PVC anthracite, et la porte d'entrée.",
+   "aides": [
+    "Combien d'ouvertures à remplacer ?",
+    "Plutôt PVC, aluminium ou bois ?",
+    "Des volets ou des stores ?"
+   ],
+   "questions": [
+    {
+     "id": "cha_nombre",
+     "type": "groupe",
+     "titre": "Combien d'ouvertures à remplacer ?",
+     "questions": [
+      {
+       "id": "cha_fenetres",
+       "type": "nombre",
+       "titre": "Fenêtres",
+       "min": 0,
+       "niveau": "essentielle"
+      },
+      {
+       "id": "cha_portesfenetres",
+       "type": "nombre",
+       "titre": "Portes-fenêtres",
+       "min": 0,
+       "niveau": "essentielle"
+      },
+      {
+       "id": "cha_entree",
+       "type": "nombre",
+       "titre": "Portes d'entrée",
+       "min": 0,
+       "niveau": "essentielle"
+      },
+      {
+       "id": "cha_garage",
+       "type": "nombre",
+       "titre": "Portes de garage",
+       "min": 0,
+       "niveau": "essentielle"
+      }
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "cha_materiau",
+     "type": "choix",
+     "titre": "Quel matériau souhaitez-vous ?",
+     "options": [
+      "PVC",
+      "Aluminium",
+      "Bois",
+      "Bois et aluminium"
+     ],
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "cha_couleur",
+     "type": "choix",
+     "titre": "Quelle couleur ?",
+     "options": [
+      "Blanc",
+      "Gris anthracite",
+      "Autre",
+      "À discuter"
+     ],
+     "niveau": "facultative"
+    },
+    {
+     "id": "cha_volets",
+     "type": "choix",
+     "titre": "Volets ou stores ?",
+     "options": [
+      "Non",
+      "Volets manuels",
+      "Volets électriques",
+      "Stores intérieurs",
+      "Stores extérieurs",
+      "Moustiquaires"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "cha_actuel",
+     "type": "choix",
+     "titre": "Quels châssis avez-vous aujourd'hui ?",
+     "options": [
+      "Simple vitrage",
+      "Double vitrage ancien",
+      "Bois",
+      "PVC",
+      "Aluminium"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "cha_vitrage",
+     "type": "choix",
+     "titre": "Quel vitrage souhaitez-vous ?",
+     "options": [
+      "Double vitrage",
+      "Triple vitrage",
+      "À conseiller"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "cha_options",
+     "type": "multi",
+     "titre": "Options souhaitées",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Vitrage sécurité (anti-effraction)",
+      "Vitrage acoustique",
+      "Vitrage opaque (salle de bain)",
+      "Grilles de ventilation",
+      "Moustiquaires",
+      "Porte d'entrée avec serrure connectée",
+      "Rien de plus"
+     ],
+     "obligatoire": false,
+     "niveau": "facultative"
+    },
+    {
+     "id": "cha_finitions",
+     "type": "choix",
+     "titre": "Faut-il refaire les finitions autour (plâtre, appuis, peinture) ?",
+     "options": [
+      "Oui",
+      "Non, je m'en occupe"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "cha_etage",
+     "type": "choix",
+     "titre": "Des châssis se trouvent-ils à l'étage ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "cha_pose",
+     "type": "choix",
+     "titre": "Comment imaginez-vous la pose ?",
+     "options": [
+      {
+       "v": "Dépose totale",
+       "l": "Dépose totale",
+       "d": "On retire tout l'ancien châssis"
+      },
+      {
+       "v": "Pose en rénovation",
+       "l": "Pose en rénovation",
+       "d": "Sur l'ancien cadre, plus rapide"
+      }
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "cha_ouverture",
+     "type": "multi",
+     "titre": "Types d'ouverture souhaités",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Oscillo-battant",
+      "Fixe",
+      "Coulissant",
+      "Porte-fenêtre à la française"
+     ],
+     "obligatoire": false,
+     "niveau": "facultative"
+    }
+   ],
+   "mesures": {
+    "schema": "ouverture",
+    "titre": "Les dimensions de chaque ouverture",
+    "aide": "Mesurez à l'intérieur, d'un bord du mur à l'autre, en largeur puis en hauteur.",
+    "tableau": true,
+    "element": "Ouverture",
+    "champs": [
+     {
+      "id": "piece",
+      "l": "Pièce",
+      "texte": true
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "cm"
+     },
+     {
+      "id": "hauteur",
+      "l": "Hauteur",
+      "u": "cm"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "interieur",
+     "l": "Chaque châssis vu de l'intérieur",
+     "picto": "fenetre",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "facade",
+     "l": "La façade vue de l'extérieur",
+     "picto": "facade",
+     "obligatoire": true,
+     "plusieurs": true
+    }
+   ],
+   "categorie": "Toiture, façade, ouvertures",
+   "motsCles": [
+    "fenetre",
+    "porte",
+    "entree",
+    "vitrage",
+    "pvc",
+    "alu",
+    "porte",
+    "de",
+    "garage"
+   ]
+  },
+  {
+   "id": "protection_solaire",
+   "libelle": "Volets, stores, tentes solaires",
+   "icone": "protection_solaire",
+   "exemple": "Par exemple : volets électriques sur les fenêtres de l'étage et une tente solaire pour la terrasse.",
+   "aides": [
+    "Combien de fenêtres ?",
+    "Manuel ou motorisé ?"
+   ],
+   "questions": [
+    {
+     "id": "pro_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Volets roulants",
+      "Stores extérieurs (screens)",
+      "Tente solaire de terrasse",
+      "Pergola bioclimatique",
+      "Stores intérieurs",
+      "Moustiquaires",
+      "Motoriser des volets existants"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "pro_nombre",
+     "type": "nombre",
+     "titre": "Nombre de fenêtres ou éléments",
+     "nsp": true,
+     "min": 1,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "pro_commande",
+     "type": "choix",
+     "titre": "Commande souhaitée",
+     "options": [
+      "Manuelle",
+      "Électrique avec interrupteur",
+      "Électrique avec télécommande",
+      "Connectée au smartphone",
+      "Solaire sans fil"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "pro_caisson",
+     "type": "choix",
+     "titre": "Caisson du volet",
+     "options": [
+      "Visible à l'extérieur",
+      "Encastré dans la façade",
+      "À conseiller"
+     ],
+     "si": {
+      "q": "pro_besoin",
+      "contient": [
+       "Volets roulants",
+       "Stores extérieurs (screens)"
+      ]
+     },
+     "niveau": "utile"
+    },
+    {
+     "id": "pro_orientation",
+     "type": "choix",
+     "titre": "Orientation principale",
+     "options": [
+      "Sud",
+      "Ouest",
+      "Est",
+      "Nord"
+     ],
+     "nsp": true,
+     "niveau": "facultative"
+    }
+   ],
+   "mesures": {
+    "schema": "ouverture",
+    "titre": "Les dimensions de chaque fenêtre",
+    "tableau": true,
+    "element": "Ouverture",
+    "champs": [
+     {
+      "id": "piece",
+      "l": "Pièce",
+      "texte": true
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "cm"
+     },
+     {
+      "id": "hauteur",
+      "l": "Hauteur",
+      "u": "cm"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "fenetres",
+     "l": "Chaque fenêtre de l'extérieur",
+     "picto": "fenetre",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "terrasse",
+     "l": "La terrasse, si tente ou pergola",
+     "picto": "exterieur"
+    }
+   ],
+   "categorie": "Toiture, façade, ouvertures",
+   "motsCles": [
+    "volet",
+    "store",
+    "screen",
+    "tente",
+    "pergola",
+    "moustiquaire"
+   ]
+  },
+  {
+   "id": "vitrerie",
+   "libelle": "Vitrerie, miroirs, verre",
+   "icone": "vitrerie",
+   "exemple": "Par exemple : remplacer un double vitrage embué, installer une paroi de douche ou une crédence en verre.",
+   "aides": [
+    "Remplacement ou nouvelle pose ?",
+    "Combien de vitres ?"
+   ],
+   "questions": [
+    {
+     "id": "vit_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Remplacer un vitrage cassé ou embué",
+      "Paroi de douche",
+      "Crédence de cuisine",
+      "Miroir sur mesure",
+      "Cloison vitrée ou verrière d'atelier",
+      "Garde-corps en verre",
+      "Film solaire ou opaque"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "vit_nombre",
+     "type": "nombre",
+     "titre": "Nombre de vitres ou éléments",
+     "nsp": true,
+     "min": 1,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "vit_type",
+     "type": "choix",
+     "titre": "Type de verre",
+     "options": [
+      "Simple",
+      "Double vitrage",
+      "Feuilleté de sécurité",
+      "Trempé",
+      "Je ne sais pas"
+     ],
+     "niveau": "essentielle"
+    }
+   ],
+   "mesures": {
+    "schema": "ouverture",
+    "titre": "Les dimensions de chaque élément",
+    "tableau": true,
+    "element": "Élément",
+    "champs": [
+     {
+      "id": "piece",
+      "l": "Emplacement",
+      "texte": true
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "cm"
+     },
+     {
+      "id": "hauteur",
+      "l": "Hauteur",
+      "u": "cm"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "vitre",
+     "l": "Chaque vitre ou emplacement",
+     "picto": "fenetre",
+     "obligatoire": true,
+     "plusieurs": true
+    }
+   ],
+   "categorie": "Toiture, façade, ouvertures",
+   "motsCles": [
+    "vitrier",
+    "vitre",
+    "miroir",
+    "verre",
+    "paroi"
+   ]
+  },
+  {
+   "id": "humidite",
+   "libelle": "Humidité, caves et fissures",
+   "icone": "humidite",
+   "exemple": "Par exemple : taches noires et salpêtre en bas des murs du séjour, la cave est humide et sent le moisi.",
+   "aides": [
+    "Où voyez-vous l'humidité ?",
+    "Depuis quand ?",
+    "Après la pluie ou toute l'année ?"
+   ],
+   "questions": [
+    {
+     "id": "hum_signes",
+     "type": "multi",
+     "titre": "Qu'observez-vous ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Taches ou moisissures",
+      "Salpêtre (dépôt blanc)",
+      "Peinture ou plâtre qui cloque",
+      "Eau dans la cave",
+      "Fissures dans les murs",
+      "Odeur de moisi",
+      "Champignon (possible mérule)",
+      "Condensation sur les vitres",
+      "Bois qui pourrit"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "hum_ou",
+     "type": "multi",
+     "titre": "Où ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Cave",
+      "Bas des murs du rez",
+      "Murs extérieurs",
+      "Plafond",
+      "Salle de bain",
+      "Autour des fenêtres"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "hum_quand",
+     "type": "choix",
+     "titre": "Quand est-ce le plus visible ?",
+     "options": [
+      "Toute l'année",
+      "Après la pluie",
+      "En hiver",
+      "Je ne sais pas"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "hum_aeration",
+     "type": "choix",
+     "titre": "Aérez-vous les pièces chaque jour ?",
+     "options": [
+      "Oui",
+      "Non",
+      "Parfois"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "hum_depuis",
+     "type": "choix",
+     "titre": "Depuis quand avez-vous remarqué le problème ?",
+     "options": [
+      "Moins d'un an",
+      "1 à 5 ans",
+      "Plus de 5 ans",
+      "Depuis l'achat"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "hum_diag",
+     "type": "choix",
+     "titre": "Un diagnostic a-t-il déjà été fait ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "hum_essais",
+     "type": "choix",
+     "titre": "Des travaux ont-ils déjà été tentés ?",
+     "options": [
+      "Oui, sans succès",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "hum_longueur",
+     "type": "nombre",
+     "titre": "Longueur approximative de mur touchée (en mètres)",
+     "nsp": true,
+     "min": 0,
+     "niveau": "utile"
+    },
+    {
+     "id": "hum_mur",
+     "type": "choix",
+     "titre": "Type de mur concerné",
+     "options": [
+      "Brique",
+      "Pierre",
+      "Bloc béton",
+      "Mur enterré de cave"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    }
+   ],
+   "photos": [
+    {
+     "id": "traces",
+     "l": "Chaque zone touchée, de près et de loin",
+     "picto": "mur",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "exterieur",
+     "l": "Le mur vu de l'extérieur",
+     "picto": "facade"
+    },
+    {
+     "id": "fissure",
+     "l": "Les fissures, avec un objet pour l'échelle",
+     "picto": "fissure"
+    }
+   ],
+   "categorie": "Toiture, façade, ouvertures",
+   "motsCles": [
+    "moisissure",
+    "salpetre",
+    "merule",
+    "cave",
+    "humide",
+    "infiltration"
+   ]
+  },
+  {
+   "id": "nettoyage",
+   "libelle": "Nettoyage de toiture ou de façade",
+   "icone": "nettoyage",
+   "exemple": "Par exemple : démousser le toit et appliquer un hydrofuge, nettoyer la façade en briques.",
+   "aides": [
+    "Quelle surface ?",
+    "Depuis quand n'a-t-elle pas été nettoyée ?"
+   ],
+   "questions": [
+    {
+     "id": "net_quoi",
+     "type": "multi",
+     "titre": "Que faut-il nettoyer ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Toiture (démoussage)",
+      "Façade",
+      "Terrasse ou allée",
+      "Gouttières",
+      "Murs de jardin"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "net_traitement",
+     "type": "choix",
+     "titre": "Faut-il appliquer un traitement protecteur ?",
+     "options": [
+      "Oui, hydrofuge",
+      "Oui, anti-mousse",
+      "À conseiller",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "net_hauteur",
+     "type": "choix",
+     "titre": "Hauteur du bâtiment",
+     "options": [
+      "Rez seulement",
+      "1 étage",
+      "2 étages ou plus"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "net_couverture",
+     "type": "choix",
+     "titre": "Type de toiture ou de façade",
+     "options": [
+      "Tuiles",
+      "Ardoises",
+      "Briques",
+      "Crépi",
+      "Pierre",
+      "Autre"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "surface",
+    "titre": "La surface à traiter",
+    "champs": [
+     {
+      "id": "surface",
+      "l": "Surface",
+      "u": "m²"
+     },
+     {
+      "id": "longueur",
+      "l": "ou longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "et largeur",
+      "u": "m"
+     }
+    ],
+    "auMoins": 1,
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "vue",
+     "l": "La toiture ou la façade",
+     "picto": "facade",
+     "obligatoire": true,
+     "plusieurs": true
+    }
+   ],
+   "categorie": "Toiture, façade, ouvertures",
+   "motsCles": [
+    "demoussage",
+    "hydrofuge",
+    "karcher"
+   ]
+  },
+  {
+   "id": "solaire",
+   "libelle": "Panneaux solaires",
+   "icone": "solaire",
+   "exemple": "Par exemple : maison 3 façades, toit orienté sud, on consomme environ 4 500 kWh par an et on pense à une batterie.",
+   "aides": [
+    "Quelle est votre consommation annuelle ?",
+    "Êtes-vous souvent à la maison en journée ?",
+    "Une voiture électrique est-elle prévue ?"
+   ],
+   "questions": [
+    {
+     "id": "sol_conso",
+     "type": "nombre",
+     "titre": "Quelle est votre consommation électrique annuelle ?",
+     "aide": "Elle est indiquée sur votre facture de régularisation, en kWh.",
+     "unite": "kWh par an",
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "sol_orientation",
+     "type": "choix",
+     "titre": "Quelle est l'orientation du toit ?",
+     "options": [
+      "Sud",
+      "Est-ouest",
+      "Nord"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "sol_forme",
+     "type": "choix",
+     "titre": "Quelle est la forme du toit ?",
+     "illustre": true,
+     "options": [
+      {
+       "v": "Deux versants",
+       "icone": "toit2"
+      },
+      {
+       "v": "Quatre versants",
+       "icone": "toit4"
+      },
+      {
+       "v": "Toit plat",
+       "icone": "toitplat"
+      },
+      {
+       "v": "Mansardé",
+       "icone": "mansarde"
+      }
+     ],
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "sol_couverture",
+     "type": "choix",
+     "titre": "Quelle est la couverture du toit ?",
+     "options": [
+      "Tuiles",
+      "Ardoises",
+      "Roofing",
+      "EPDM",
+      {
+       "v": "Plaques ondulées",
+       "l": "Plaques ondulées",
+       "d": "Possible présence d'amiante, à signaler"
+      }
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "sol_compteur",
+     "type": "choix",
+     "titre": "Votre compteur est-il monophasé ou triphasé ?",
+     "aide": "La photo du compteur, demandée plus loin, permettra de vérifier.",
+     "options": [
+      "Monophasé",
+      "Triphasé"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "sol_options",
+     "type": "multi",
+     "titre": "Options qui vous intéressent",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Batterie",
+      "Borne de recharge voiture",
+      "Rien d'autre"
+     ],
+     "niveau": "facultative"
+    },
+    {
+     "id": "sol_existants",
+     "type": "choix",
+     "titre": "Avez-vous déjà des panneaux ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "sol_ombre",
+     "type": "choix",
+     "titre": "Le toit est-il à l'ombre une partie de la journée ?",
+     "options": [
+      "Non",
+      "Un peu (arbre, cheminée)",
+      "Beaucoup"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "sol_toitetat",
+     "type": "choix",
+     "titre": "La toiture est-elle en bon état ?",
+     "options": [
+      "Oui, récente",
+      "À rénover bientôt",
+      "Je ne sais pas"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "sol_vehicule",
+     "type": "choix",
+     "titre": "Avez-vous ou prévoyez-vous une voiture électrique ?",
+     "options": [
+      "Oui",
+      "Dans les 2 ans",
+      "Non"
+     ],
+     "niveau": "facultative"
+    },
+    {
+     "id": "sol_tableau",
+     "type": "choix",
+     "titre": "Où se trouve le tableau électrique ?",
+     "options": [
+      "Cave",
+      "Rez-de-chaussée",
+      "Étage",
+      "Garage"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "sol_panneaux",
+     "type": "nombre",
+     "titre": "Nombre de panneaux souhaité, si vous avez une idée",
+     "nsp": true,
+     "min": 0,
+     "niveau": "facultative"
+    }
+   ],
+   "photos": [
+    {
+     "id": "toit",
+     "l": "Le toit vu de l'extérieur",
+     "picto": "toit",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "compteur",
+     "l": "Le compteur électrique",
+     "picto": "compteur",
+     "obligatoire": true
+    },
+    {
+     "id": "tableau",
+     "l": "Le tableau électrique",
+     "picto": "tableau"
+    },
+    {
+     "id": "facture",
+     "l": "La facture annuelle d'électricité (facultatif)",
+     "picto": "document"
+    }
+   ],
+   "categorie": "Énergie et confort",
+   "motsCles": [
+    "photovoltaique",
+    "panneaux",
+    "batterie",
+    "onduleur"
+   ]
+  },
+  {
+   "id": "pac",
+   "libelle": "Pompe à chaleur",
+   "icone": "pac",
+   "exemple": "Par exemple : vieille chaudière au mazout, radiateurs dans toute la maison, on se demande si une pompe à chaleur est possible.",
+   "aides": [
+    "Quel est votre chauffage actuel et son âge ?",
+    "La maison est-elle bien isolée ?"
+   ],
+   "questions": [
+    {
+     "id": "pac_actuel",
+     "type": "choix",
+     "titre": "Quel est votre chauffage actuel ?",
+     "options": [
+      "Mazout",
+      "Gaz",
+      "Électrique",
+      "Pellets",
+      "Autre"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "pac_voulu",
+     "type": "choix",
+     "titre": "Quel système souhaitez-vous ?",
+     "options": [
+      "Pompe à chaleur air-eau",
+      "Pompe à chaleur air-air",
+      "Nouvelle chaudière",
+      "Pompe à chaleur hybride (avec chaudière)",
+      "Chaudière à pellets",
+      "À conseiller"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "pac_diffusion",
+     "type": "choix",
+     "titre": "Comment la chaleur est-elle diffusée ?",
+     "options": [
+      "Radiateurs",
+      "Chauffage par le sol",
+      "Un mélange des deux"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "pac_eau",
+     "type": "choix",
+     "titre": "La pompe à chaleur doit-elle aussi produire l'eau chaude ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "pac_isolation",
+     "type": "groupe",
+     "titre": "L'isolation de la maison",
+     "questions": [
+      {
+       "id": "pac_iso",
+       "type": "choix",
+       "titre": "Isolation de la maison",
+       "options": [
+        "Bonne",
+        "Moyenne",
+        "Faible"
+       ],
+       "nsp": true,
+       "niveau": "utile"
+      },
+      {
+       "id": "pac_peb",
+       "type": "choix",
+       "titre": "Certificat PEB disponible ?",
+       "options": [
+        "Oui",
+        "Non"
+       ],
+       "niveau": "utile"
+      }
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "pac_place",
+     "type": "choix",
+     "titre": "Y a-t-il de la place à l'extérieur pour l'unité ?",
+     "aide": "Jardin, mur ou terrasse.",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "pac_age",
+     "type": "choix",
+     "titre": "Quel âge a votre système de chauffage actuel ?",
+     "options": [
+      "Moins de 10 ans",
+      "10 à 20 ans",
+      "Plus de 20 ans",
+      "En panne"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "pac_citerne",
+     "type": "choix",
+     "titre": "Y a-t-il une citerne à mazout à retirer ou neutraliser ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "si": {
+      "q": "pac_actuel",
+      "egal": [
+       "Mazout"
+      ]
+     },
+     "niveau": "utile"
+    },
+    {
+     "id": "pac_solaire",
+     "type": "choix",
+     "titre": "Avez-vous des panneaux solaires ?",
+     "options": [
+      "Oui",
+      "Non, mais j'y pense",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "pac_occupants",
+     "type": "choix",
+     "titre": "Combien de personnes vivent dans la maison ?",
+     "options": [
+      "1 ou 2",
+      "3 ou 4",
+      "5 ou plus"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "pac_radiateurs",
+     "type": "nombre",
+     "titre": "Nombre de radiateurs dans la maison",
+     "nsp": true,
+     "min": 0,
+     "niveau": "utile"
+    },
+    {
+     "id": "pac_distance",
+     "type": "choix",
+     "titre": "Distance entre la chaufferie et l'endroit prévu pour l'unité extérieure",
+     "options": [
+      "Moins de 5 m",
+      "5 à 15 m",
+      "Plus de 15 m"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "surface",
+    "titre": "La surface habitable chauffée",
+    "aide": "La surface totale des pièces chauffées.",
+    "champs": [
+     {
+      "id": "surface",
+      "l": "Surface chauffée",
+      "u": "m²"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "chaudiere",
+     "l": "La chaudière actuelle",
+     "picto": "chaudiere",
+     "obligatoire": true
+    },
+    {
+     "id": "radiateur",
+     "l": "Un radiateur",
+     "picto": "radiateur"
+    },
+    {
+     "id": "exterieur",
+     "l": "L'emplacement extérieur envisagé",
+     "picto": "exterieur"
+    },
+    {
+     "id": "compteur",
+     "l": "Le compteur électrique",
+     "picto": "compteur"
+    }
+   ],
+   "categorie": "Énergie et confort",
+   "motsCles": [
+    "pompe",
+    "a",
+    "chaleur",
+    "chauffage",
+    "chaudiere"
+   ]
+  },
+  {
+   "id": "chauffage",
+   "libelle": "Chauffage central, chaudière, radiateurs",
+   "icone": "chauffage",
+   "exemple": "Par exemple : remplacer la vieille chaudière mazout et deux radiateurs, ajouter un thermostat connecté.",
+   "aides": [
+    "Quel combustible aujourd'hui ?",
+    "La chaudière a quel âge ?"
+   ],
+   "questions": [
+    {
+     "id": "cha2_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Remplacer la chaudière",
+      "Ajouter ou remplacer des radiateurs",
+      "Installer le chauffage central",
+      "Chauffage par le sol",
+      "Thermostat ou vannes connectées",
+      "Entretien ou désembouage",
+      "Passer du mazout au gaz"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "cha2_combustible",
+     "type": "choix",
+     "titre": "Combustible actuel",
+     "options": [
+      "Gaz",
+      "Mazout",
+      "Électrique",
+      "Pellets ou bois",
+      "Pas de chauffage central"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "cha2_age",
+     "type": "choix",
+     "titre": "Âge de la chaudière",
+     "options": [
+      "Moins de 10 ans",
+      "10 à 20 ans",
+      "Plus de 20 ans",
+      "En panne"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "cha2_radiateurs",
+     "type": "nombre",
+     "titre": "Nombre de radiateurs dans la maison",
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "cha2_eau",
+     "type": "choix",
+     "titre": "La chaudière produit-elle aussi l'eau chaude ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "cha2_place",
+     "type": "choix",
+     "titre": "Où se trouve la chaudière ?",
+     "options": [
+      "Cave",
+      "Cuisine",
+      "Garage",
+      "Grenier",
+      "Autre"
+     ],
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "surface",
+    "titre": "La surface chauffée",
+    "champs": [
+     {
+      "id": "surface",
+      "l": "Surface chauffée",
+      "u": "m²"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "chaudiere",
+     "l": "La chaudière",
+     "picto": "chaudiere",
+     "obligatoire": true
+    },
+    {
+     "id": "plaque",
+     "l": "La plaque signalétique de la chaudière",
+     "picto": "document"
+    },
+    {
+     "id": "radiateur",
+     "l": "Un radiateur type",
+     "picto": "radiateur"
+    }
+   ],
+   "categorie": "Énergie et confort",
+   "motsCles": [
+    "chaudiere",
+    "radiateur",
+    "chauffagiste",
+    "mazout",
+    "gaz",
+    "thermostat",
+    "sol",
+    "chauffant"
+   ]
+  },
+  {
+   "id": "poele",
+   "libelle": "Poêle à bois, à pellets ou cheminée",
+   "icone": "poele",
+   "exemple": "Par exemple : installer un poêle à pellets dans le séjour, il y a déjà une ancienne cheminée.",
+   "aides": [
+    "Y a-t-il déjà un conduit de cheminée ?",
+    "Quelle pièce voulez-vous chauffer ?"
+   ],
+   "questions": [
+    {
+     "id": "poe_type",
+     "type": "choix",
+     "titre": "Quel appareil ?",
+     "options": [
+      "Poêle à bois",
+      "Poêle à pellets",
+      "Insert dans une cheminée existante",
+      "Feu ouvert à rénover"
+     ],
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "poe_conduit",
+     "type": "choix",
+     "titre": "Y a-t-il un conduit de cheminée existant ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "poe_etage",
+     "type": "choix",
+     "titre": "Combien d'étages au-dessus de la pièce ?",
+     "aide": "Pour estimer la longueur du conduit.",
+     "options": [
+      "Aucun",
+      "1",
+      "2",
+      "3 ou plus"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "poe_usage",
+     "type": "choix",
+     "titre": "À quoi servira le poêle ?",
+     "options": [
+      "De chauffage principal",
+      "D'appoint",
+      "Pour l'ambiance"
+     ],
+     "niveau": "facultative"
+    },
+    {
+     "id": "poe_surface",
+     "type": "choix",
+     "titre": "Surface à chauffer",
+     "options": [
+      "Moins de 40 m²",
+      "40 à 80 m²",
+      "80 à 120 m²",
+      "Plus de 120 m²"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "poe_choisi",
+     "type": "choix",
+     "titre": "Avez-vous déjà choisi le poêle ?",
+     "options": [
+      "Oui, je l'achète moi-même",
+      "Non, fourni par l'artisan"
+     ],
+     "niveau": "facultative"
+    },
+    {
+     "id": "poe_sortie",
+     "type": "choix",
+     "titre": "Par où sortira le conduit ?",
+     "options": [
+      "Par le toit",
+      "Par une façade",
+      "Dans l'ancienne cheminée"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "poe_sol",
+     "type": "choix",
+     "titre": "Le sol sous le poêle est-il en bois ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "piece",
+    "titre": "Les dimensions de la pièce à chauffer",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "m"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "emplacement",
+     "l": "L'emplacement prévu",
+     "picto": "piece",
+     "obligatoire": true
+    },
+    {
+     "id": "cheminee",
+     "l": "La cheminée existante, intérieur et toit",
+     "picto": "toit"
+    }
+   ],
+   "categorie": "Énergie et confort",
+   "motsCles": [
+    "pellets",
+    "bois",
+    "cheminee",
+    "insert"
+   ]
+  },
+  {
+   "id": "clim",
+   "libelle": "Climatisation",
+   "icone": "clim",
+   "exemple": "Par exemple : les chambres à l'étage sont trop chaudes l'été, on voudrait aussi pouvoir chauffer à la mi-saison.",
+   "aides": [
+    "Quelles pièces sont concernées ?",
+    "Seulement le froid, ou aussi le chauffage ?"
+   ],
+   "questions": [
+    {
+     "id": "cli_pieces",
+     "type": "multi",
+     "titre": "Quelles pièces faut-il climatiser ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Chambre",
+      "Deuxième chambre",
+      "Troisième chambre",
+      "Séjour",
+      "Bureau",
+      "Cuisine",
+      "Autre"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "cli_usage",
+     "type": "choix",
+     "titre": "Quel usage ?",
+     "options": [
+      "Seulement le froid",
+      "Le froid et le chauffage"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "cli_unite",
+     "type": "choix",
+     "titre": "Où placer l'unité extérieure ?",
+     "options": [
+      "Jardin",
+      "Façade",
+      "Toit plat",
+      "Balcon"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "cli_nombre",
+     "type": "choix",
+     "titre": "Combien de pièces à climatiser ?",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4 ou plus"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "cli_distance",
+     "type": "choix",
+     "titre": "Distance entre les pièces et l'endroit prévu pour le groupe extérieur",
+     "options": [
+      "Moins de 5 m",
+      "5 à 15 m",
+      "Plus de 15 m"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "cli_niveaux",
+     "type": "choix",
+     "titre": "Les pièces sont-elles au même niveau ?",
+     "options": [
+      "Oui",
+      "Non, sur plusieurs étages"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "cli_goulotte",
+     "type": "choix",
+     "titre": "Les tuyaux peuvent-ils passer à l'extérieur dans une goulotte ?",
+     "options": [
+      "Oui",
+      "Je préfère qu'ils soient cachés"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "piece",
+    "titre": "Les dimensions de chaque pièce",
+    "repetable": true,
+    "element": "Pièce",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "m"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "piece",
+     "l": "Chaque pièce",
+     "picto": "piece",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "unite",
+     "l": "L'endroit prévu pour l'unité extérieure",
+     "picto": "exterieur",
+     "obligatoire": true
+    }
+   ],
+   "categorie": "Énergie et confort",
+   "motsCles": [
+    "climatisation",
+    "airco",
+    "chaleur"
+   ]
+  },
+  {
+   "id": "ventilation",
+   "libelle": "Ventilation (VMC)",
+   "icone": "ventilation",
+   "exemple": "Par exemple : depuis le changement des châssis, il y a de la buée aux fenêtres, on voudrait une ventilation pour toute la maison.",
+   "aides": [
+    "Avez-vous de la buée ou de la condensation ?",
+    "Les châssis ont-ils été remplacés récemment ?"
+   ],
+   "questions": [
+    {
+     "id": "ven_type",
+     "type": "choix",
+     "titre": "Quel système envisagez-vous ?",
+     "options": [
+      {
+       "v": "Système C",
+       "l": "Système C",
+       "d": "Extraction mécanique, plus simple à installer"
+      },
+      {
+       "v": "Système D",
+       "l": "Système D",
+       "d": "Double flux, récupère la chaleur"
+      },
+      {
+       "v": "Extracteur ponctuel",
+       "l": "Un extracteur dans une pièce",
+       "d": "Salle de bain, WC, cuisine"
+      }
+     ],
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "ven_greniers",
+     "type": "choix",
+     "titre": "Y a-t-il un grenier ou un faux plafond pour passer les gaines ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "ven_pieces",
+     "type": "nombre",
+     "titre": "Nombre de pièces humides (salle de bain, WC, cuisine, buanderie)",
+     "min": 1,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "ven_probleme",
+     "type": "choix",
+     "titre": "Qu'est-ce qui vous amène ?",
+     "options": [
+      "Condensation ou moisissures",
+      "Odeurs",
+      "Rénovation énergétique",
+      "Construction ou extension",
+      "Air de mauvaise qualité"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ven_existant",
+     "type": "choix",
+     "titre": "Y a-t-il déjà une ventilation ?",
+     "options": [
+      "Aucune",
+      "Grilles aux fenêtres",
+      "Extracteurs dans la salle de bain",
+      "Ventilation mécanique ancienne"
+     ],
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "surface",
+    "titre": "La surface habitable",
+    "champs": [
+     {
+      "id": "surface",
+      "l": "Surface habitable",
+      "u": "m²"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "grenier",
+     "l": "Le grenier ou l'endroit prévu pour le groupe",
+     "picto": "combles",
+     "obligatoire": true
+    },
+    {
+     "id": "buee",
+     "l": "Les traces de buée ou de moisissure",
+     "picto": "fenetre"
+    }
+   ],
+   "categorie": "Énergie et confort",
+   "motsCles": [
+    "vmc",
+    "ventilation",
+    "double",
+    "flux",
+    "extracteur"
+   ]
+  },
+  {
+   "id": "borne",
+   "libelle": "Borne de recharge voiture",
+   "icone": "borne",
+   "exemple": "Par exemple : borne au garage, le compteur est dans la cave à environ 15 mètres.",
+   "aides": [
+    "Où sera garée la voiture ?",
+    "Avez-vous des panneaux solaires ?"
+   ],
+   "questions": [
+    {
+     "id": "bor_lieu",
+     "type": "choix",
+     "titre": "Où installer la borne ?",
+     "options": [
+      "Dans le garage",
+      "Sous un carport",
+      "À l'extérieur, contre la façade",
+      "Sur un pied, dans l'allée"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "bor_distance",
+     "type": "nombre",
+     "titre": "Distance approximative entre le tableau électrique et la borne",
+     "unite": "mètres",
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "bor_compteur",
+     "type": "choix",
+     "titre": "Votre compteur est-il monophasé ou triphasé ?",
+     "options": [
+      "Monophasé",
+      "Triphasé"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "bor_solaire",
+     "type": "choix",
+     "titre": "Avez-vous des panneaux solaires ?",
+     "options": [
+      "Oui",
+      "Non",
+      "C'est prévu"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "bor_vehicule",
+     "type": "choix",
+     "titre": "Avez-vous déjà le véhicule ?",
+     "options": [
+      "Oui",
+      "Commandé",
+      "Pas encore"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "bor_puissance",
+     "type": "choix",
+     "titre": "Puissance souhaitée",
+     "options": [
+      "7 kW (recharge de nuit)",
+      "11 kW",
+      "22 kW",
+      "À conseiller"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "bor_nombre",
+     "type": "choix",
+     "titre": "Combien de bornes ?",
+     "options": [
+      "1",
+      "2"
+     ],
+     "niveau": "essentielle"
+    }
+   ],
+   "photos": [
+    {
+     "id": "tableau",
+     "l": "Le tableau électrique ouvert",
+     "picto": "tableau",
+     "obligatoire": true
+    },
+    {
+     "id": "emplacement",
+     "l": "L'emplacement prévu pour la borne",
+     "picto": "exterieur",
+     "obligatoire": true
+    },
+    {
+     "id": "compteur",
+     "l": "Le compteur",
+     "picto": "compteur"
+    }
+   ],
+   "categorie": "Énergie et confort",
+   "motsCles": [
+    "voiture",
+    "electrique",
+    "recharge"
+   ]
+  },
+  {
+   "id": "electricite",
+   "libelle": "Électricité",
+   "icone": "electricite",
+   "exemple": "Par exemple : installation des années 80 refusée au contrôle, on vend la maison et il faut la mettre en conformité.",
+   "aides": [
+    "L'installation a-t-elle été contrôlée ?",
+    "Combien de pièces sont concernées ?"
+   ],
+   "questions": [
+    {
+     "id": "ele_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      {
+       "v": "Mise en conformité",
+       "l": "Mise en conformité",
+       "d": "Contrôle à passer, vente du bien"
+      },
+      "Rénovation complète",
+      "Ajout de prises et de points lumineux",
+      "Nouveau tableau",
+      "Extension pour une pièce",
+      "Remplacement du compteur ou augmentation de puissance",
+      "Électricité d'un garage ou d'un abri"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "ele_controle",
+     "type": "choix",
+     "titre": "L'installation a-t-elle été contrôlée ?",
+     "options": [
+      "Oui, conforme",
+      {
+       "v": "Oui, non conforme",
+       "l": "Oui, non conforme",
+       "d": "Ajoutez la photo du procès-verbal plus loin"
+      },
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "ele_infos",
+     "type": "groupe",
+     "titre": "Votre installation",
+     "questions": [
+      {
+       "id": "ele_age",
+       "type": "choix",
+       "titre": "Âge approximatif de l'installation",
+       "options": [
+        "Moins de 10 ans",
+        "10 à 25 ans",
+        "25 à 40 ans",
+        "Plus de 40 ans"
+       ],
+       "nsp": true,
+       "niveau": "essentielle"
+      },
+      {
+       "id": "ele_pieces",
+       "type": "nombre",
+       "titre": "Nombre de pièces concernées",
+       "min": 1,
+       "niveau": "essentielle"
+      }
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "ele_occupe",
+     "type": "choix",
+     "titre": "La maison est-elle habitée pendant les travaux ?",
+     "options": [
+      "Oui",
+      "Non, elle est vide"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ele_plus",
+     "type": "multi",
+     "titre": "Autres besoins électriques ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Éclairage extérieur",
+      "Spots encastrés",
+      "Câblage réseau (internet)",
+      "Volets ou portail motorisés",
+      "Domotique",
+      "Prise pour voiture électrique",
+      "Mise à la terre",
+      "Rien de plus"
+     ],
+     "obligatoire": false,
+     "niveau": "utile"
+    },
+    {
+     "id": "ele_compteur",
+     "type": "choix",
+     "titre": "Type de compteur",
+     "options": [
+      "Monophasé",
+      "Triphasé"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "ele_saignees",
+     "type": "choix",
+     "titre": "Comment passer les nouveaux câbles ?",
+     "options": [
+      "Encastrés dans les murs (saignées)",
+      "Dans des goulottes apparentes",
+      "À conseiller"
+     ],
+     "aide": "Les saignées demandent ensuite plâtre et peinture.",
+     "niveau": "utile"
+    },
+    {
+     "id": "ele_niveaux",
+     "type": "choix",
+     "titre": "Nombre de niveaux à équiper",
+     "options": [
+      "1",
+      "2",
+      "3 ou plus"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ele_points",
+     "type": "nombre",
+     "titre": "Nombre approximatif de prises et points lumineux à ajouter",
+     "nsp": true,
+     "min": 0,
+     "niveau": "utile"
+    }
+   ],
+   "photos": [
+    {
+     "id": "tableau",
+     "l": "Le tableau électrique ouvert",
+     "picto": "tableau",
+     "obligatoire": true
+    },
+    {
+     "id": "compteur",
+     "l": "Le compteur",
+     "picto": "compteur"
+    },
+    {
+     "id": "pv",
+     "l": "Le procès-verbal de contrôle, s'il existe",
+     "picto": "document"
+    }
+   ],
+   "categorie": "Technique",
+   "motsCles": [
+    "electricien",
+    "tableau",
+    "prises",
+    "conformite",
+    "eclairage",
+    "domotique"
+   ]
+  },
+  {
+   "id": "plomberie",
+   "libelle": "Plomberie et sanitaires",
+   "icone": "plomberie",
+   "exemple": "Par exemple : remplacer le vieux chauffe-eau, refaire les tuyauteries de la cave et créer un WC au rez-de-chaussée.",
+   "aides": [
+    "Qu'est-ce qu'il faut remplacer ou créer ?",
+    "Les tuyaux sont-ils visibles ou encastrés ?"
+   ],
+   "questions": [
+    {
+     "id": "plo_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles. Pour une fuite ou un débouchage urgent, contactez directement un plombier de votre commune.",
+     "options": [
+      "Remplacer le chauffe-eau ou le boiler",
+      "Refaire les tuyauteries",
+      "Créer un WC ou un point d'eau",
+      "Aménager une buanderie",
+      "Installer un adoucisseur",
+      "Remplacer des sanitaires (WC, lavabo, évier)",
+      "Raccorder la citerne d'eau de pluie (WC, machine)",
+      "Installer un robinet extérieur",
+      "Remplacer les tuyaux en plomb",
+      "Pompe de relevage"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "plo_tuyaux",
+     "type": "choix",
+     "titre": "Les tuyaux sont-ils en plomb ?",
+     "aide": "Tuyaux gris mat, souples, souvent dans les maisons d'avant 1970.",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "plo_cave",
+     "type": "choix",
+     "titre": "Y a-t-il une cave accessible sous la zone ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "plo_type_boiler",
+     "type": "choix",
+     "titre": "Quel chauffe-eau souhaitez-vous ?",
+     "options": [
+      "Électrique classique",
+      "Thermodynamique",
+      "Au gaz",
+      "Raccordé à la chaudière",
+      "À conseiller"
+     ],
+     "si": {
+      "q": "plo_besoin",
+      "contient": [
+       "Remplacer le chauffe-eau ou le boiler"
+      ]
+     },
+     "niveau": "utile"
+    },
+    {
+     "id": "plo_eau",
+     "type": "choix",
+     "titre": "Avez-vous un problème d'eau ?",
+     "options": [
+      "Non",
+      "Pression faible",
+      "Eau calcaire",
+      "Eau qui a un goût ou une couleur",
+      "Fuite"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "plo_citerne",
+     "type": "choix",
+     "titre": "Avez-vous une citerne d'eau de pluie ?",
+     "options": [
+      "Oui, utilisée",
+      "Oui, pas utilisée",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "plo_points",
+     "type": "nombre",
+     "titre": "Nombre de points d'eau concernés (évier, lavabo, WC, robinet...)",
+     "nsp": true,
+     "min": 0,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "plo_distance",
+     "type": "choix",
+     "titre": "Les nouveaux points d'eau sont-ils loin des tuyaux existants ?",
+     "options": [
+      "Même pièce",
+      "Pièce voisine",
+      "Autre étage"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    }
+   ],
+   "photos": [
+    {
+     "id": "zone",
+     "l": "La zone concernée",
+     "picto": "piece",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "chauffeeau",
+     "l": "Le chauffe-eau ou le compteur d'eau",
+     "picto": "chaudiere"
+    },
+    {
+     "id": "tuyaux",
+     "l": "Les tuyaux visibles (cave, sous l'évier)",
+     "picto": "eau"
+    }
+   ],
+   "categorie": "Technique",
+   "motsCles": [
+    "plombier",
+    "boiler",
+    "chauffe-eau",
+    "eau",
+    "tuyau",
+    "sanitaire",
+    "adoucisseur",
+    "wc"
+   ]
+  },
+  {
+   "id": "alarme",
+   "libelle": "Alarme, caméras et domotique",
+   "icone": "alarme",
+   "exemple": "Par exemple : une alarme avec détecteurs dans les pièces du rez et deux caméras sur l'allée.",
+   "aides": [
+    "Quels accès protéger ?",
+    "Voulez-vous tout piloter depuis votre téléphone ?"
+   ],
+   "questions": [
+    {
+     "id": "ala_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Alarme",
+      "Caméras",
+      "Vidéophone ou parlophone",
+      "Volets ou éclairage pilotés",
+      "Thermostat connecté"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "ala_niveaux",
+     "type": "choix",
+     "titre": "Combien de niveaux à équiper ?",
+     "options": [
+      "1",
+      "2",
+      "3 ou plus"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "ala_fil",
+     "type": "choix",
+     "titre": "Préférence d'installation",
+     "options": [
+      "Sans fil",
+      "Filaire",
+      "À discuter"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ala_options",
+     "type": "multi",
+     "titre": "Options souhaitées",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Détection intrusion",
+      "Caméras extérieures",
+      "Caméras intérieures",
+      "Détecteurs de fumée",
+      "Contrôle depuis le smartphone",
+      "Liaison avec une centrale de surveillance",
+      "Vidéophone ou parlophone"
+     ],
+     "obligatoire": false,
+     "niveau": "facultative"
+    },
+    {
+     "id": "ala_ouvertures",
+     "type": "choix",
+     "titre": "Nombre d'accès à protéger (portes et fenêtres au rez)",
+     "options": [
+      "Moins de 5",
+      "5 à 10",
+      "Plus de 10"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    }
+   ],
+   "photos": [
+    {
+     "id": "acces",
+     "l": "Les accès principaux (portes, fenêtres du rez)",
+     "picto": "porte",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "tableau",
+     "l": "Le tableau électrique",
+     "picto": "tableau"
+    }
+   ],
+   "categorie": "Technique",
+   "motsCles": [
+    "camera",
+    "securite",
+    "surveillance"
+   ]
+  },
+  {
+   "id": "citerne",
+   "libelle": "Citerne (mazout, eau de pluie)",
+   "icone": "citerne",
+   "exemple": "Par exemple : neutraliser l'ancienne citerne à mazout et installer une citerne d'eau de pluie de 10 000 litres.",
+   "aides": [
+    "Quelle citerne ?",
+    "Enterrée ou dans la cave ?"
+   ],
+   "questions": [
+    {
+     "id": "cit_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Neutraliser ou retirer une citerne à mazout",
+      "Installer une citerne à mazout",
+      "Installer une citerne d'eau de pluie",
+      "Réparer ou nettoyer une citerne d'eau",
+      "Ajouter une pompe et un filtre"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "cit_place",
+     "type": "choix",
+     "titre": "Où se trouve ou se trouvera la citerne ?",
+     "options": [
+      "Enterrée dans le jardin",
+      "Dans la cave",
+      "Dans le garage",
+      "À définir"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "cit_volume",
+     "type": "choix",
+     "titre": "Volume",
+     "options": [
+      "Moins de 3 000 litres",
+      "3 000 à 5 000 litres",
+      "5 000 à 10 000 litres",
+      "Plus de 10 000 litres"
+     ],
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "cit_attestation",
+     "type": "choix",
+     "titre": "Avez-vous besoin d'une attestation (vente, assurance) ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    }
+   ],
+   "photos": [
+    {
+     "id": "citerne",
+     "l": "La citerne ou l'emplacement prévu",
+     "picto": "exterieur",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "acces",
+     "l": "L'accès depuis la rue",
+     "picto": "exterieur"
+    }
+   ],
+   "categorie": "Technique",
+   "motsCles": [
+    "mazout",
+    "eau",
+    "de",
+    "pluie",
+    "cuve"
+   ]
+  },
+  {
+   "id": "egouttage",
+   "libelle": "Égouttage, fosse septique, épuration",
+   "icone": "egouttage",
+   "exemple": "Par exemple : la commune impose le raccordement à l'égout, il faut aussi remettre une citerne d'eau de pluie en service.",
+   "aides": [
+    "S'agit-il d'une obligation de la commune ?",
+    "Où passent les canalisations ?"
+   ],
+   "questions": [
+    {
+     "id": "ego_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles. Pour un débouchage, contactez directement une entreprise de votre commune.",
+     "options": [
+      "Raccordement à l'égout",
+      "Remplacement de canalisations",
+      "Citerne d'eau de pluie",
+      "Fosse septique ou station d'épuration",
+      "Chambre de visite",
+      "Drainage autour de la maison",
+      "Installer une station d'épuration",
+      "Séparer eaux de pluie et eaux usées",
+      "Réparer un tuyau cassé",
+      "Inspection caméra"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "ego_obligation",
+     "type": "choix",
+     "titre": "Est-ce une demande de la commune ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "ego_acces",
+     "type": "choix",
+     "titre": "Une mini-pelle peut-elle accéder à la zone ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "ego_probleme",
+     "type": "choix",
+     "titre": "Avez-vous un problème actuellement ?",
+     "options": [
+      "Bouchons fréquents",
+      "Odeurs",
+      "Refoulement dans la cave",
+      "Affaissement du sol",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ego_epuration",
+     "type": "choix",
+     "titre": "Y a-t-il une fosse septique ou une station d'épuration ?",
+     "options": [
+      "Fosse septique",
+      "Station d'épuration",
+      "Non, raccordé à l'égout",
+      "Je ne sais pas"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ego_camera",
+     "type": "choix",
+     "titre": "Une inspection caméra a-t-elle été faite ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ego_dessus",
+     "type": "choix",
+     "titre": "Qu'y a-t-il au-dessus des tuyaux à remplacer ?",
+     "options": [
+      "Pelouse ou terre",
+      "Pavés ou dalles",
+      "Béton",
+      "Sous la maison (cave, dalle)"
+     ],
+     "nsp": true,
+     "aide": "Il faudra le remettre en état après.",
+     "niveau": "utile"
+    },
+    {
+     "id": "ego_profondeur",
+     "type": "choix",
+     "titre": "Profondeur approximative",
+     "options": [
+      "Moins de 1 m",
+      "1 à 2 m",
+      "Plus de 2 m"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "zone",
+    "titre": "La longueur approximative à creuser",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     }
+    ],
+    "auMoins": 1,
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "zone",
+     "l": "La zone concernée, vue d'ensemble",
+     "picto": "exterieur",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "courrier",
+     "l": "Le courrier de la commune, s'il existe",
+     "picto": "document"
+    }
+   ],
+   "categorie": "Technique",
+   "motsCles": [
+    "egout",
+    "fosse",
+    "septique",
+    "epuration",
+    "canalisation"
+   ]
+  },
+  {
+   "id": "maconnerie",
+   "libelle": "Maçonnerie et gros œuvre",
+   "icone": "maconnerie",
+   "exemple": "Par exemple : refaire un mur de cave qui s'effrite, couler une dalle pour un abri, reprendre une fissure.",
+   "aides": [
+    "Intérieur ou extérieur ?",
+    "Mur porteur ou non ?"
+   ],
+   "questions": [
+    {
+     "id": "mac_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Construire un mur",
+      "Réparer un mur ou des fissures",
+      "Couler une dalle",
+      "Faire une chape",
+      "Créer ou agrandir une ouverture",
+      "Fondations",
+      "Murs de cave",
+      "Cheminée à démonter ou reconstruire"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "mac_ou",
+     "type": "choix",
+     "titre": "Où se situent les travaux ?",
+     "options": [
+      "Intérieur",
+      "Extérieur",
+      "Les deux"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "mac_porteur",
+     "type": "choix",
+     "titre": "Le mur concerné est-il porteur ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "mac_ingenieur",
+     "type": "choix",
+     "titre": "Un ingénieur en stabilité est-il prévu ?",
+     "options": [
+      "Oui",
+      "Non",
+      "Je ne sais pas si c'est nécessaire"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "mac_acces",
+     "type": "choix",
+     "titre": "Un camion peut-il approcher ?",
+     "options": [
+      "Oui, facilement",
+      "Difficilement",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "mac_evacuation",
+     "type": "choix",
+     "titre": "Faut-il évacuer des gravats ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "zone",
+    "titre": "Les dimensions de la zone",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur ou épaisseur",
+      "u": "m"
+     },
+     {
+      "id": "hauteur",
+      "l": "Hauteur",
+      "u": "m"
+     }
+    ],
+    "auMoins": 1,
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "zone",
+     "l": "La zone concernée",
+     "picto": "mur",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "fissure",
+     "l": "Les fissures en gros plan",
+     "picto": "fissure"
+    }
+   ],
+   "categorie": "Gros œuvre",
+   "motsCles": [
+    "macon",
+    "mur",
+    "dalle",
+    "chape",
+    "fondation",
+    "beton"
+   ]
+  },
+  {
+   "id": "demolition",
+   "libelle": "Démolition, vidage et évacuation",
+   "icone": "demolition",
+   "exemple": "Par exemple : vider et démonter l'ancienne cuisine et la salle de bain avant les travaux, avec évacuation en container.",
+   "aides": [
+    "Qu'est-ce qu'il faut démonter ?",
+    "Peut-on placer un container devant la maison ?"
+   ],
+   "questions": [
+    {
+     "id": "dem_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Démonter une cuisine ou une salle de bain",
+      "Enlever des revêtements (carrelage, plâtre, moquette)",
+      "Démolir une annexe ou un abri",
+      "Vider une maison ou un grenier",
+      "Évacuer des déchets de chantier"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "dem_amiante",
+     "type": "choix",
+     "titre": "Y a-t-il des matériaux qui pourraient contenir de l'amiante ?",
+     "aide": "Plaques ondulées, vieux revêtements de sol, conduits, dans les bâtiments d'avant 1998.",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "dem_container",
+     "type": "choix",
+     "titre": "Peut-on placer un container devant le bien ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "dem_ampleur",
+     "type": "choix",
+     "titre": "Ampleur de la démolition",
+     "options": [
+      "Un élément (mur, cheminée, abri)",
+      "Une pièce entière",
+      "Un bâtiment annexe",
+      "Une maison entière"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "dem_evacuation",
+     "type": "choix",
+     "titre": "Les déchets doivent-ils être évacués par l'artisan ?",
+     "options": [
+      "Oui",
+      "Non, je m'en charge"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "dem_volume",
+     "type": "choix",
+     "titre": "Volume à évacuer",
+     "options": [
+      "Moins de 3 m³ (petit container)",
+      "3 à 10 m³",
+      "Plus de 10 m³"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "dem_niveau",
+     "type": "choix",
+     "titre": "À quel niveau ?",
+     "options": [
+      "Rez-de-chaussée",
+      "Étage",
+      "Cave",
+      "Extérieur"
+     ],
+     "niveau": "utile"
+    }
+   ],
+   "photos": [
+    {
+     "id": "zone",
+     "l": "Chaque zone à démolir ou à vider",
+     "picto": "piece",
+     "obligatoire": true,
+     "plusieurs": true
+    }
+   ],
+   "categorie": "Gros œuvre",
+   "motsCles": [
+    "abattre",
+    "mur",
+    "demolir"
+   ]
+  },
+  {
+   "id": "amiante",
+   "libelle": "Désamiantage",
+   "icone": "amiante",
+   "exemple": "Par exemple : retirer une toiture en plaques ondulées sur un garage, ou des dalles de sol anciennes.",
+   "aides": [
+    "Qu'est-ce qui contient de l'amiante ?",
+    "Un inventaire amiante a-t-il été fait ?"
+   ],
+   "questions": [
+    {
+     "id": "ami_quoi",
+     "type": "multi",
+     "titre": "Quels éléments sont concernés ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Plaques ondulées de toiture",
+      "Ardoises en fibrociment",
+      "Dalles de sol",
+      "Calorifugeage de tuyaux",
+      "Conduit de cheminée",
+      "Bardage de façade",
+      "Je ne sais pas"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "ami_inventaire",
+     "type": "choix",
+     "titre": "Un inventaire amiante a-t-il été fait ?",
+     "options": [
+      "Oui",
+      "Non",
+      "En cours"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ami_remplacement",
+     "type": "choix",
+     "titre": "Faut-il remplacer l'élément retiré ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "surface",
+    "titre": "La surface concernée",
+    "champs": [
+     {
+      "id": "surface",
+      "l": "Surface",
+      "u": "m²"
+     },
+     {
+      "id": "longueur",
+      "l": "ou longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "et largeur",
+      "u": "m"
+     }
+    ],
+    "auMoins": 1,
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "element",
+     "l": "L'élément concerné",
+     "picto": "toit",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "inventaire",
+     "l": "L'inventaire amiante, si vous l'avez",
+     "picto": "document"
+    }
+   ],
+   "categorie": "Gros œuvre",
+   "motsCles": [
+    "eternit",
+    "fibrociment"
+   ]
+  },
+  {
+   "id": "exterieur",
+   "libelle": "Terrasse, allée, terrassement",
+   "icone": "exterieur",
+   "exemple": "Par exemple : remplacer la vieille terrasse en béton par des dalles, environ 25 m², avec une petite pente vers le jardin.",
+   "aides": [
+    "Quelle surface environ ?",
+    "Quel matériau vous plaît ?"
+   ],
+   "questions": [
+    {
+     "id": "amx_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Terrasse",
+      "Allée ou entrée de garage",
+      "Clôture",
+      "Terrassement",
+      "Mur de jardin",
+      "Drainage",
+      "Escalier extérieur",
+      "Mur de soutènement",
+      "Place de parking"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "amx_materiau",
+     "type": "choix",
+     "titre": "Quel matériau souhaitez-vous ?",
+     "options": [
+      "Pavés",
+      "Dalles",
+      "Bois",
+      "Composite",
+      "Gravier",
+      "Béton",
+      "Pierre naturelle",
+      "Klinkers",
+      "Asphalte",
+      "À conseiller"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "amx_acces",
+     "type": "groupe",
+     "titre": "L'accès au jardin",
+     "questions": [
+      {
+       "id": "amx_pelle",
+       "type": "choix",
+       "titre": "Une mini-pelle peut-elle accéder au jardin ?",
+       "aide": "Il faut un passage d'au moins 1 m de large.",
+       "options": [
+        "Oui",
+        "Non"
+       ],
+       "nsp": true,
+       "niveau": "utile"
+      },
+      {
+       "id": "amx_terre",
+       "type": "choix",
+       "titre": "Terre à évacuer ?",
+       "options": [
+        "Oui",
+        "Non"
+       ],
+       "nsp": true,
+       "niveau": "utile"
+      }
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "amx_surface",
+     "type": "choix",
+     "titre": "Surface approximative",
+     "options": [
+      "Moins de 20 m²",
+      "20 à 50 m²",
+      "50 à 100 m²",
+      "Plus de 100 m²"
+     ],
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "amx_existant",
+     "type": "choix",
+     "titre": "Qu'y a-t-il aujourd'hui à cet endroit ?",
+     "options": [
+      "De la pelouse ou de la terre",
+      "Un ancien revêtement à enlever",
+      "Du béton",
+      "Rien, terrain neuf"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "amx_pente",
+     "type": "choix",
+     "titre": "Le terrain est-il en pente ?",
+     "options": [
+      "Plat",
+      "Légère pente",
+      "Forte pente"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "amx_plus",
+     "type": "multi",
+     "titre": "Autres éléments ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Marches ou escalier extérieur",
+      "Bordures",
+      "Éclairage",
+      "Récupération d'eau de pluie",
+      "Rien de plus"
+     ],
+     "obligatoire": false,
+     "niveau": "facultative"
+    }
+   ],
+   "mesures": {
+    "schema": "zone",
+    "titre": "Les dimensions de la zone",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "m"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "zone",
+     "l": "La zone entière",
+     "picto": "exterieur",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "acces",
+     "l": "L'accès depuis la rue",
+     "picto": "porte"
+    }
+   ],
+   "categorie": "Extérieur",
+   "motsCles": [
+    "terrasse",
+    "pavés",
+    "allee",
+    "entree",
+    "garage",
+    "terrassement"
+   ]
+  },
+  {
+   "id": "jardin",
+   "libelle": "Jardin, pelouse, plantations",
+   "icone": "jardin",
+   "exemple": "Par exemple : créer un jardin de A à Z après les travaux, avec pelouse, haie et éclairage.",
+   "aides": [
+    "Le jardin est-il neuf ou à rénover ?",
+    "Quel entretien souhaitez-vous ?"
+   ],
+   "questions": [
+    {
+     "id": "jar_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Création complète du jardin",
+      "Pelouse ou gazon en rouleau",
+      "Haie ou plantations",
+      "Potager ou bacs surélevés",
+      "Arrosage automatique",
+      "Éclairage de jardin",
+      "Étang ou fontaine",
+      "Abri de jardin"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "jar_etat",
+     "type": "choix",
+     "titre": "État actuel",
+     "options": [
+      "Terre nue après travaux",
+      "Jardin existant à refaire",
+      "Jardin à compléter"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "jar_surface",
+     "type": "choix",
+     "titre": "Surface approximative",
+     "options": [
+      "Moins de 100 m²",
+      "100 à 300 m²",
+      "300 à 1 000 m²",
+      "Plus de 1 000 m²"
+     ],
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "jar_entretien",
+     "type": "choix",
+     "titre": "Entretien souhaité ensuite",
+     "options": [
+      "Le moins possible",
+      "Je jardine volontiers",
+      "Contrat d'entretien"
+     ],
+     "niveau": "facultative"
+    },
+    {
+     "id": "jar_acces",
+     "type": "choix",
+     "titre": "Accès pour une machine (largeur 1 m)",
+     "options": [
+      "Oui",
+      "Non, seulement à pied"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "jar_terre",
+     "type": "choix",
+     "titre": "Faut-il apporter ou enlever de la terre ?",
+     "options": [
+      "Apporter",
+      "Enlever",
+      "Ni l'un ni l'autre"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "zone",
+    "titre": "Les dimensions du jardin",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "m"
+     }
+    ],
+    "auMoins": 1,
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "jardin",
+     "l": "Le jardin sous plusieurs angles",
+     "picto": "exterieur",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "acces",
+     "l": "L'accès au jardin",
+     "picto": "porte"
+    }
+   ],
+   "categorie": "Extérieur",
+   "motsCles": [
+    "jardinier",
+    "pelouse",
+    "gazon",
+    "haie",
+    "plantation",
+    "arrosage",
+    "abri",
+    "de",
+    "jardin"
+   ]
+  },
+  {
+   "id": "cloture",
+   "libelle": "Clôture, portail, portillon",
+   "icone": "cloture",
+   "exemple": "Par exemple : 30 mètres de clôture rigide avec un portail coulissant motorisé.",
+   "aides": [
+    "Quelle longueur ?",
+    "Portail motorisé ?"
+   ],
+   "questions": [
+    {
+     "id": "clo_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Clôture",
+      "Portail",
+      "Portillon",
+      "Motorisation d'un portail existant",
+      "Parlophone ou vidéophone",
+      "Muret"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "clo_type",
+     "type": "choix",
+     "titre": "Type de clôture",
+     "options": [
+      "Panneaux rigides",
+      "Treillis souple",
+      "Bois",
+      "Composite",
+      "Gabions",
+      "Béton"
+     ],
+     "nsp": true,
+     "si": {
+      "q": "clo_besoin",
+      "contient": [
+       "Clôture"
+      ]
+     },
+     "niveau": "essentielle"
+    },
+    {
+     "id": "clo_hauteur",
+     "type": "choix",
+     "titre": "Hauteur souhaitée",
+     "options": [
+      "Moins de 1 m",
+      "1 à 1,5 m",
+      "1,5 à 2 m"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "clo_portail",
+     "type": "choix",
+     "titre": "Type de portail",
+     "options": [
+      "Battant",
+      "Coulissant",
+      "À conseiller"
+     ],
+     "si": {
+      "q": "clo_besoin",
+      "contient": [
+       "Portail"
+      ]
+     },
+     "niveau": "utile"
+    },
+    {
+     "id": "clo_moteur",
+     "type": "choix",
+     "titre": "Le portail doit-il être motorisé ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "si": {
+      "q": "clo_besoin",
+      "contient": [
+       "Portail"
+      ]
+     },
+     "niveau": "utile"
+    },
+    {
+     "id": "clo_terrain",
+     "type": "choix",
+     "titre": "Le terrain est-il en pente ?",
+     "options": [
+      "Plat",
+      "Légère pente",
+      "Forte pente"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "clo_ancienne",
+     "type": "choix",
+     "titre": "Faut-il retirer une ancienne clôture ou une haie ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "zone",
+    "titre": "Les longueurs",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur de clôture",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur du passage du portail",
+      "u": "m"
+     }
+    ],
+    "auMoins": 1,
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "limite",
+     "l": "Le tracé de la clôture",
+     "picto": "exterieur",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "entree",
+     "l": "L'entrée pour le portail",
+     "picto": "exterieur"
+    }
+   ],
+   "categorie": "Extérieur",
+   "motsCles": [
+    "portail",
+    "portillon",
+    "grillage",
+    "palissade"
+   ]
+  },
+  {
+   "id": "carport",
+   "libelle": "Carport, abri de jardin, pergola",
+   "icone": "carport",
+   "exemple": "Par exemple : un carport en bois pour deux voitures contre le pignon, environ 6 m sur 6 m.",
+   "aides": [
+    "Quelle taille environ ?",
+    "Contre la maison ou indépendant ?"
+   ],
+   "questions": [
+    {
+     "id": "car_type",
+     "type": "choix",
+     "titre": "Quel ouvrage ?",
+     "options": [
+      "Carport",
+      "Abri de jardin",
+      "Pergola",
+      "Auvent ou couverture de terrasse"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "car_materiau",
+     "type": "choix",
+     "titre": "Quel matériau ?",
+     "options": [
+      "Bois",
+      "Aluminium",
+      "Acier"
+     ],
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "car_pose",
+     "type": "choix",
+     "titre": "Comment sera-t-il placé ?",
+     "options": [
+      "Contre la maison",
+      "Indépendant"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "car_permis",
+     "type": "choix",
+     "titre": "Permis d'urbanisme",
+     "aide": "Selon la taille et l'emplacement, un permis peut être nécessaire.",
+     "options": [
+      "Déjà obtenu",
+      "À demander",
+      "Je ne sais pas si c'est nécessaire"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "car_voitures",
+     "type": "choix",
+     "titre": "Pour combien de véhicules ?",
+     "options": [
+      "1",
+      "2",
+      "3 ou plus"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "car_toiture",
+     "type": "choix",
+     "titre": "Toiture souhaitée",
+     "options": [
+      "Toit plat",
+      "Une pente",
+      "Deux pentes",
+      "Panneaux solaires intégrés",
+      "À conseiller"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "car_sol",
+     "type": "choix",
+     "titre": "Faut-il aussi prévoir le sol (dalle, pavés) ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "car_fondations",
+     "type": "choix",
+     "titre": "Le sol est-il déjà prêt pour les poteaux ?",
+     "options": [
+      "Oui, dalle ou pavés existants",
+      "Non, terre ou pelouse"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "zone",
+    "titre": "Les dimensions souhaitées",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "m"
+     }
+    ],
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "emplacement",
+     "l": "L'emplacement prévu",
+     "picto": "exterieur",
+     "obligatoire": true,
+     "plusieurs": true
+    }
+   ],
+   "categorie": "Extérieur",
+   "motsCles": [
+    "abri",
+    "voiture",
+    "garage"
+   ]
+  },
+  {
+   "id": "arbres",
+   "libelle": "Abattage, élagage, souches",
+   "icone": "arbres",
+   "exemple": "Par exemple : abattre deux grands sapins trop proches de la maison et rogner les souches.",
+   "aides": [
+    "Combien d'arbres ?",
+    "Sont-ils près d'une maison ou de câbles ?"
+   ],
+   "questions": [
+    {
+     "id": "arb_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Abattage",
+      "Élagage",
+      "Rognage de souches",
+      "Taille de haie",
+      "Évacuation des déchets verts"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "arb_nombre",
+     "type": "nombre",
+     "titre": "Nombre d'arbres",
+     "nsp": true,
+     "min": 1,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "arb_hauteur",
+     "type": "choix",
+     "titre": "Hauteur du plus grand arbre",
+     "options": [
+      "Moins de 5 m",
+      "5 à 10 m",
+      "10 à 20 m",
+      "Plus de 20 m"
+     ],
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "arb_contraintes",
+     "type": "multi",
+     "titre": "Contraintes autour",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Proche de la maison",
+      "Proche de câbles électriques",
+      "Au-dessus d'une terrasse ou d'une serre",
+      "Chez le voisin",
+      "Aucune"
+     ],
+     "obligatoire": false,
+     "niveau": "utile"
+    },
+    {
+     "id": "arb_permis",
+     "type": "choix",
+     "titre": "Avez-vous vérifié si un permis d'abattage est nécessaire ?",
+     "options": [
+      "Oui, obtenu",
+      "Non",
+      "Je ne sais pas"
+     ],
+     "niveau": "utile"
+    }
+   ],
+   "photos": [
+    {
+     "id": "arbres",
+     "l": "Chaque arbre en entier",
+     "picto": "exterieur",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "contexte",
+     "l": "Ce qui se trouve autour",
+     "picto": "exterieur"
+    }
+   ],
+   "categorie": "Extérieur",
+   "motsCles": [
+    "elagueur",
+    "abattage",
+    "souche",
+    "haie"
+   ]
+  },
+  {
+   "id": "piscine",
+   "libelle": "Piscine, spa, abri",
+   "icone": "piscine",
+   "exemple": "Par exemple : rénover le liner et la filtration d'une piscine de 8 x 4 m, ajouter une pompe à chaleur.",
+   "aides": [
+    "Création ou rénovation ?",
+    "Quelle taille ?"
+   ],
+   "questions": [
+    {
+     "id": "pis_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Nouvelle piscine",
+      "Rénovation (liner, carrelage)",
+      "Filtration ou local technique",
+      "Chauffage de la piscine",
+      "Abri ou volet de piscine",
+      "Spa ou jacuzzi",
+      "Plage autour de la piscine"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "pis_type",
+     "type": "choix",
+     "titre": "Type de piscine",
+     "options": [
+      "Enterrée en béton",
+      "Coque",
+      "Bois hors-sol",
+      "Naturelle (bassin de baignade)"
+     ],
+     "nsp": true,
+     "niveau": "essentielle"
+    },
+    {
+     "id": "pis_acces",
+     "type": "choix",
+     "titre": "Accès pour une pelleteuse",
+     "options": [
+      "Oui",
+      "Difficile",
+      "Non"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "pis_permis",
+     "type": "choix",
+     "titre": "Permis ou déclaration",
+     "options": [
+      "Déjà fait",
+      "À faire",
+      "Je ne sais pas"
+     ],
+     "niveau": "utile"
+    }
+   ],
+   "mesures": {
+    "schema": "zone",
+    "titre": "Les dimensions du bassin",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "m"
+     }
+    ],
+    "auMoins": 1,
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "emplacement",
+     "l": "L'emplacement ou la piscine actuelle",
+     "picto": "exterieur",
+     "obligatoire": true,
+     "plusieurs": true
+    },
+    {
+     "id": "technique",
+     "l": "Le local technique, s'il existe",
+     "picto": "chaudiere"
+    }
+   ],
+   "categorie": "Extérieur",
+   "motsCles": [
+    "spa",
+    "jacuzzi",
+    "liner"
+   ]
+  },
+  {
+   "id": "ferronnerie",
+   "libelle": "Ferronnerie, garde-corps, escalier métal",
+   "icone": "ferronnerie",
+   "exemple": "Par exemple : garde-corps en acier pour la terrasse de l'étage et une rampe d'escalier.",
+   "aides": [
+    "Intérieur ou extérieur ?",
+    "Quel style ?"
+   ],
+   "questions": [
+    {
+     "id": "fer_besoin",
+     "type": "multi",
+     "titre": "De quoi avez-vous besoin ?",
+     "aide": "Plusieurs choix possibles.",
+     "options": [
+      "Garde-corps de terrasse ou balcon",
+      "Rampe d'escalier",
+      "Escalier métallique",
+      "Verrière d'atelier",
+      "Grilles de défense",
+      "Auvent ou marquise",
+      "Portail sur mesure"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "fer_ou",
+     "type": "choix",
+     "titre": "Intérieur ou extérieur ?",
+     "options": [
+      "Intérieur",
+      "Extérieur",
+      "Les deux"
+     ],
+     "niveau": "essentielle"
+    },
+    {
+     "id": "fer_materiau",
+     "type": "choix",
+     "titre": "Matériau",
+     "options": [
+      "Acier peint",
+      "Inox",
+      "Aluminium",
+      "Fer forgé",
+      "À conseiller"
+     ],
+     "nsp": true,
+     "niveau": "utile"
+    },
+    {
+     "id": "fer_longueur",
+     "type": "nombre",
+     "titre": "Longueur approximative (en mètres)",
+     "nsp": true,
+     "niveau": "essentielle"
+    }
+   ],
+   "photos": [
+    {
+     "id": "zone",
+     "l": "L'emplacement",
+     "picto": "piece",
+     "obligatoire": true,
+     "plusieurs": true
+    }
+   ],
+   "categorie": "Extérieur",
+   "motsCles": [
+    "garde-corps",
+    "rampe",
+    "grille",
+    "acier",
+    "ferronnier"
+   ]
+  },
+  {
+   "id": "autre",
+   "libelle": "Autre projet",
+   "icone": "autre",
+   "exemple": "Décrivez simplement ce que vous souhaitez faire et ce qui vous a donné envie de lancer ce projet.",
+   "aides": [
+    "Quelle partie de la maison est concernée ?",
+    "Quel résultat imaginez-vous ?"
+   ],
+   "questions": [],
+   "mesures": {
+    "schema": "zone",
+    "titre": "Les dimensions de la zone concernée",
+    "champs": [
+     {
+      "id": "longueur",
+      "l": "Longueur",
+      "u": "m"
+     },
+     {
+      "id": "largeur",
+      "l": "Largeur",
+      "u": "m"
+     },
+     {
+      "id": "hauteur",
+      "l": "Hauteur",
+      "u": "m"
+     }
+    ],
+    "auMoins": 1,
+    "niveau": "essentielle"
+   },
+   "photos": [
+    {
+     "id": "zone",
+     "l": "La zone concernée",
+     "picto": "piece",
+     "obligatoire": true,
+     "plusieurs": true
+    }
+   ],
+   "categorie": "Autre"
+  }
+ ],
+ "avantMetiers": [
+  {
+   "id": "travaux",
+   "type": "travaux",
+   "titre": "Quels travaux envisagez-vous ?",
+   "aide": "Plusieurs choix possibles.",
+   "encouragement": "Bien noté. Votre projet est fait pour PILOTE.",
+   "niveau": "essentielle"
+  },
+  {
+   "id": "bien_type",
+   "type": "choix",
+   "titre": "Quel type de bien ?",
+   "options": [
+    "Maison 4 façades",
+    "Maison 3 façades",
+    "Maison 2 façades (mitoyenne)",
+    "Appartement",
+    "Autre"
+   ],
+   "niveau": "essentielle"
+  },
+  {
+   "id": "bien_age",
+   "type": "choix",
+   "titre": "Quel est l'âge approximatif du bien ?",
+   "options": [
+    "Avant 1950",
+    "1950 à 1980",
+    "1980 à 2000",
+    "Après 2000"
+   ],
+   "nsp": true,
+   "niveau": "utile"
+  },
+  {
+   "id": "statut",
+   "type": "choix",
+   "titre": "Vous êtes",
+   "options": [
+    "Propriétaire",
+    "Locataire, avec l'accord du propriétaire",
+    "Futur acheteur"
+   ],
+   "niveau": "utile"
+  },
+  {
+   "id": "date_acte",
+   "type": "date",
+   "titre": "Quelle est la date prévue de l'acte ?",
+   "si": {
+    "q": "statut",
+    "egal": [
+     "Futur acheteur"
+    ]
+   },
+   "obligatoire": false,
+   "niveau": "facultative"
+  },
+  {
+   "id": "habite",
+   "type": "choix",
+   "titre": "Le logement sera-t-il habité pendant les travaux ?",
+   "options": [
+    "Oui",
+    "Non"
+   ],
+   "nsp": true,
+   "niveau": "utile"
+  },
+  {
+   "id": "acces",
+   "type": "groupe",
+   "titre": "L'accès au chantier",
+   "questions": [
+    {
+     "id": "stationnement",
+     "type": "choix",
+     "titre": "Stationnement facile devant le bien ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "etage",
+     "type": "choix",
+     "titre": "Étage concerné",
+     "options": [
+      "Rez-de-chaussée",
+      "1er étage",
+      "2e étage et plus"
+     ],
+     "niveau": "utile"
+    },
+    {
+     "id": "ascenseur",
+     "type": "choix",
+     "titre": "Y a-t-il un ascenseur ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "si": {
+      "q": "bien_type",
+      "egal": [
+       "Appartement"
+      ]
+     },
+     "niveau": "utile"
+    }
+   ],
+   "niveau": "utile"
+  }
+ ],
+ "apresMetiers": [
+  {
+   "id": "motivation",
+   "type": "multi",
+   "titre": "Qu'est-ce qui vous pousse à lancer ce projet ?",
+   "aide": "Plusieurs choix possibles. Cela aide l'artisan à vous conseiller.",
+   "obligatoire": false,
+   "options": [
+    "Plus de confort",
+    "Réduire mes factures d'énergie",
+    "Achat récent de la maison",
+    "Vente ou mise en location",
+    "Un problème à régler",
+    "Mise aux normes",
+    "Embellir la maison",
+    "Adapter la maison à l'âge"
+   ],
+   "niveau": "facultative"
+  },
+  {
+   "id": "description",
+   "type": "description",
+   "titre": "Votre projet en quelques mots",
+   "niveau": "utile"
+  },
+  {
+   "id": "inspiration",
+   "type": "inspiration",
+   "titre": "Un style qui vous plaît ?",
+   "aide": "Vous avez repéré un style qui vous plaît (Pinterest, magazine, showroom) ? Ajoutez-le ici. C'est facultatif.",
+   "niveau": "facultative"
+  },
+  {
+   "id": "finition",
+   "type": "choix",
+   "titre": "Quel niveau de finition souhaitez-vous ?",
+   "options": [
+    {
+     "v": "Essentiel",
+     "l": "Essentiel",
+     "d": "Fonctionnel et soigné, sans superflu."
+    },
+    {
+     "v": "Confort",
+     "l": "Confort",
+     "d": "Le bon rapport qualité-prix, le choix le plus courant."
+    },
+    {
+     "v": "Haut de gamme",
+     "l": "Haut de gamme",
+     "d": "Matériaux et finitions premium, le résultat avant tout."
+    }
+   ],
+   "niveau": "utile"
+  },
+  {
+   "id": "fournitures",
+   "type": "choix",
+   "titre": "Pour les fournitures",
+   "options": [
+    "L'artisan fournit tout",
+    "J'ai déjà acheté une partie du matériel",
+    "Je veux choisir moi-même certains éléments"
+   ],
+   "niveau": "utile"
+  },
+  {
+   "id": "budget",
+   "type": "choix",
+   "titre": "Quel budget prévoyez-vous pour ces travaux ?",
+   "titreSiInconnu": "Quel montant maximum êtes-vous prêt à investir ?",
+   "aide": "C'est la question la plus importante pour trouver l'artisan adapté.",
+   "options": [
+    "2 000 à 5 000 €",
+    "5 000 à 10 000 €",
+    "10 000 à 20 000 €",
+    "20 000 à 40 000 €",
+    "Plus de 40 000 €"
+   ],
+   "encouragement": "On y est presque.",
+   "niveau": "essentielle"
+  },
+  {
+   "id": "delai",
+   "type": "choix",
+   "titre": "Quand souhaitez-vous réaliser les travaux ?",
+   "options": [
+    "Dès que possible",
+    "Dans les 3 mois",
+    "Dans les 6 mois",
+    "Plus tard",
+    "Pas encore décidé"
+   ],
+   "niveau": "essentielle"
+  },
+  {
+   "id": "devis",
+   "type": "choix",
+   "titre": "Avez-vous déjà des devis pour ce projet ?",
+   "options": [
+    "Oui",
+    "Non"
+   ],
+   "niveau": "utile"
+  },
+  {
+   "id": "devis_probleme",
+   "type": "multi",
+   "titre": "Qu'est-ce qui ne vous a pas convenu ?",
+   "aide": "Plusieurs choix possibles.",
+   "si": {
+    "q": "devis",
+    "egal": [
+     "Oui"
+    ]
+   },
+   "obligatoire": false,
+   "options": [
+    "Le prix",
+    "Le délai",
+    "La confiance",
+    "Pas de réponse de l'artisan"
+   ],
+   "niveau": "facultative"
+  },
+  {
+   "id": "coordonnees",
+   "type": "coordonnees",
+   "titre": "Vos coordonnées",
+   "aide": "Pour que Timmy puisse vous recontacter.",
+   "rappel": [
+    "Matin",
+    "Midi",
+    "Après-midi",
+    "Soir",
+    "Week-end"
+   ],
+   "niveau": "essentielle"
+  },
+  {
+   "id": "recap",
+   "type": "recap",
+   "titre": "Votre projet en un coup d'œil"
+  }
+ ],
+ "categories": [
+  "Rénovation globale",
+  "Pièces et intérieur",
+  "Toiture, façade, ouvertures",
+  "Énergie et confort",
+  "Technique",
+  "Gros œuvre",
+  "Extérieur",
+  "Autre"
+ ]
+}

@@ -1,0 +1,125 @@
+# =========================================================
+# Configuration Netlify - PILOTE TRAVAUX
+# Site statique : ce dossier est déposé tel quel sur Netlify.
+# =========================================================
+
+[build]
+  publish = "."
+  command = ""
+
+# E-mail de confirmation au client (netlify/functions/submission-created.js)
+# La clé BREVO_API_KEY se met dans Netlify : Site configuration > Environment variables.
+[functions]
+  directory = "netlify/functions"
+
+# ---- En-têtes de sécurité ----
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=()"
+
+# ---- Cache ----
+# Logo et icônes : 1 semaine
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Vos photos : 1 jour, pour qu'une photo remplacée apparaisse vite
+[[headers]]
+  for = "/assets/photos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# Styles et scripts : versionnés à chaque construction
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Questions, avis, réalisations : toujours la dernière version
+[[headers]]
+  for = "/donnees/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# ---- Anciennes adresses du site vers les nouvelles (garde le référencement) ----
+[[redirects]]
+  from = "/mentions-legales.html"
+  to = "/mentions-legales/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/confidentialite.html"
+  to = "/confidentialite/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cookies.html"
+  to = "/cookies/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/conditions.html"
+  to = "/conditions/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/merci.html"
+  to = "/merci/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+# Ancien formulaire en bas de la page d'accueil
+[[redirects]]
+  from = "/form"
+  to = "/trouver-un-artisan/"
+  status = 301
+
+# Adresses courtes faciles à dire au téléphone ou à mettre sur une carte de visite
+[[redirects]]
+  from = "/projet"
+  to = "/trouver-un-artisan/"
+  status = 301
+
+[[redirects]]
+  from = "/artisan"
+  to = "/artisans/"
+  status = 301
+
+[[redirects]]
+  from = "/rejoindre"
+  to = "/artisans/"
+  status = 301
+
+# Le code des fonctions n'a pas à être lisible comme une page du site
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Notes internes : pas publiques
+[[redirects]]
+  from = "/V2.md"
+  to = "/404.html"
+  status = 404
+  force = true

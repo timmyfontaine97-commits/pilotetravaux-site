@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="PILOTE">
+  <rect width="120" height="120" rx="20" fill="#0A1A2F" />
+  <g fill="none" stroke="#F97316" stroke-width="5" stroke-linecap="square">
+    <path d="M14 36 V14 H36" />
+    <path d="M84 14 H106 V36" />
+    <path d="M14 84 V106 H36" />
+    <path d="M84 106 H106 V84" />
+  </g>
+  <path d="M40 34 H66 a19 19 0 0 1 0 38 H53 V88 H40 Z M53 45 V59 H64 a7 7 0 0 0 0 -14 Z"
+        fill="#FFFFFF" />
+  <circle cx="77" cy="82" r="6.5" fill="#F97316" />
+</svg>

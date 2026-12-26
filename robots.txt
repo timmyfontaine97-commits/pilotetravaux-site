@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /merci/
+Disallow: /artisans/merci/
+
+Sitemap: https://pilotetravaux.be/sitemap.xml

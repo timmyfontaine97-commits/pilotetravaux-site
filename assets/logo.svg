@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Logo PILOTE">
+  <!-- Cadre technique aux coins ouverts (orange) -->
+  <g fill="none" stroke="#F97316" stroke-width="5" stroke-linecap="square">
+    <!-- coin haut gauche -->
+    <path d="M10 34 V10 H34" />
+    <!-- coin haut droit -->
+    <path d="M86 10 H110 V34" />
+    <!-- coin bas gauche -->
+    <path d="M10 86 V110 H34" />
+    <!-- coin bas droit -->
+    <path d="M86 110 H110 V86" />
+  </g>
+  <!-- Lettre P blanche -->
+  <path d="M38 32 H66 a20 20 0 0 1 0 40 H52 V88 H38 Z M52 44 V60 H64 a8 8 0 0 0 0 -16 Z"
+        fill="#FFFFFF" />
+  <!-- Point orange -->
+  <circle cx="78" cy="82" r="7" fill="#F97316" />
+</svg>

@@ -1,0 +1,602 @@
+{
+ "aLire": "Source unique des ordres de grandeur de prix, a mettre a jour une fois par an. bas et haut : la fourchette utilisee pour le calcul du budget. ordre : le texte affiche. unite : m², fenêtre, mètre ou forfait. principal:true : la ligne utilisee pour le calcul quand un code a plusieurs lignes. defaut et max : position de depart et maximum du curseur. Ne changez pas les codes (ils correspondent au questionnaire). estimPrecision : precise sur quoi porte le budget calcule (ex. couverture seule).",
+ "annee": 2026,
+ "avertissement": "Ordre de grandeur constaté en Belgique en 2026. Le prix réel dépend de votre maison : c'est celui de l'artisan, après étude de votre projet.",
+ "surEtudeTexte": "Prix sur étude de votre projet",
+ "familles": [
+  "Rénovation globale",
+  "Pièces et intérieur",
+  "Toiture, façade, ouvertures",
+  "Énergie et confort",
+  "Technique",
+  "Gros œuvre",
+  "Extérieur"
+ ],
+ "items": [
+  {
+   "code": "renovation_complete",
+   "famille": "Rénovation globale",
+   "libelle": "Rénovation complète d'une maison",
+   "surEtude": true
+  },
+  {
+   "code": "combles",
+   "famille": "Rénovation globale",
+   "libelle": "Aménagement des combles",
+   "principal": true,
+   "bas": 400,
+   "haut": 1000,
+   "unite": "m²",
+   "precision": "le m²",
+   "ordre": "400 à 1 000 € le m²",
+   "defaut": 40,
+   "max": 150
+  },
+  {
+   "code": "extension",
+   "famille": "Rénovation globale",
+   "libelle": "Extension",
+   "principal": true,
+   "bas": 1200,
+   "haut": 3000,
+   "unite": "m²",
+   "precision": "le m²",
+   "ordre": "1 200 à 3 000 € le m²",
+   "defaut": 25,
+   "max": 150
+  },
+  {
+   "code": "extension",
+   "famille": "Rénovation globale",
+   "libelle": "Véranda",
+   "bas": 8000,
+   "haut": 35000,
+   "unite": "forfait",
+   "precision": "selon la taille et le modèle",
+   "ordre": "8 000 à 35 000 € selon la taille et le modèle"
+  },
+  {
+   "code": "cave_garage",
+   "famille": "Rénovation globale",
+   "libelle": "Cave, garage, buanderie",
+   "surEtude": true
+  },
+  {
+   "code": "adaptation",
+   "famille": "Rénovation globale",
+   "libelle": "Adapter la maison (mobilité réduite)",
+   "surEtude": true
+  },
+  {
+   "code": "sdb",
+   "famille": "Pièces et intérieur",
+   "libelle": "Salle de bain",
+   "principal": true,
+   "bas": 5000,
+   "haut": 20000,
+   "unite": "forfait",
+   "precision": "pour 5 à 10 m²",
+   "ordre": "5 000 à 20 000 € pour 5 à 10 m²"
+  },
+  {
+   "code": "cuisine",
+   "famille": "Pièces et intérieur",
+   "libelle": "Cuisine équipée",
+   "principal": true,
+   "bas": 5000,
+   "haut": 15000,
+   "unite": "forfait",
+   "precision": "posée",
+   "ordre": "5 000 à 15 000 € posée"
+  },
+  {
+   "code": "sols",
+   "famille": "Pièces et intérieur",
+   "libelle": "Carrelage",
+   "principal": true,
+   "bas": 50,
+   "haut": 150,
+   "unite": "m²",
+   "precision": "fourniture et pose",
+   "ordre": "50 à 150 € le m², fourniture et pose",
+   "defaut": 30,
+   "max": 200
+  },
+  {
+   "code": "sols",
+   "famille": "Pièces et intérieur",
+   "libelle": "Parquet",
+   "bas": 25,
+   "haut": 180,
+   "unite": "m²",
+   "precision": "stratifié ou massif",
+   "ordre": "25 à 55 € le m² en stratifié, 60 à 180 € le m² en massif"
+  },
+  {
+   "code": "peinture",
+   "famille": "Pièces et intérieur",
+   "libelle": "Peinture intérieure",
+   "principal": true,
+   "bas": 15,
+   "haut": 45,
+   "unite": "m²",
+   "precision": "le m²",
+   "ordre": "15 à 45 € le m²",
+   "defaut": 50,
+   "max": 400
+  },
+  {
+   "code": "peinture",
+   "famille": "Pièces et intérieur",
+   "libelle": "Papier peint",
+   "bas": 35,
+   "haut": 65,
+   "unite": "m²",
+   "precision": "le m²",
+   "ordre": "35 à 65 € le m²"
+  },
+  {
+   "code": "plafonnage",
+   "famille": "Pièces et intérieur",
+   "libelle": "Plafonnage",
+   "principal": true,
+   "bas": 20,
+   "haut": 45,
+   "unite": "m²",
+   "precision": "le m²",
+   "ordre": "20 à 45 € le m²",
+   "defaut": 40,
+   "max": 300
+  },
+  {
+   "code": "plafonnage",
+   "famille": "Pièces et intérieur",
+   "libelle": "Cloisons en gyproc",
+   "bas": 20,
+   "haut": 40,
+   "unite": "m²",
+   "precision": "le m²",
+   "ordre": "20 à 40 € le m²"
+  },
+  {
+   "code": "plafonnage",
+   "famille": "Pièces et intérieur",
+   "libelle": "Faux plafond",
+   "bas": 25,
+   "haut": 50,
+   "unite": "m²",
+   "precision": "en gyproc",
+   "ordre": "25 à 50 € le m² en gyproc"
+  },
+  {
+   "code": "menuiserie",
+   "famille": "Pièces et intérieur",
+   "libelle": "Escalier",
+   "principal": true,
+   "bas": 1500,
+   "haut": 8000,
+   "unite": "forfait",
+   "precision": "droit ou quart tournant",
+   "ordre": "1 500 à 5 000 € pour un escalier droit, 3 500 à 8 000 € en quart tournant"
+  },
+  {
+   "code": "menuiserie",
+   "famille": "Pièces et intérieur",
+   "libelle": "Dressing sur mesure",
+   "bas": 1200,
+   "haut": 3000,
+   "unite": "mètre",
+   "precision": "le mètre linéaire",
+   "ordre": "1 200 à 3 000 € le mètre linéaire"
+  },
+  {
+   "code": "toiture",
+   "famille": "Toiture, façade, ouvertures",
+   "libelle": "Toiture en tuiles",
+   "principal": true,
+   "bas": 50,
+   "haut": 120,
+   "unite": "m²",
+   "precision": "couverture, ou 150 à 300 € le m² avec l'isolation",
+   "ordre": "50 à 120 € le m² pour la couverture, 150 à 300 € le m² avec l'isolation",
+   "defaut": 100,
+   "max": 400,
+   "estimPrecision": "couverture seule"
+  },
+  {
+   "code": "charpente",
+   "famille": "Toiture, façade, ouvertures",
+   "libelle": "Charpente",
+   "principal": true,
+   "bas": 40,
+   "haut": 110,
+   "unite": "m²",
+   "precision": "le m²",
+   "ordre": "40 à 110 € le m²",
+   "defaut": 100,
+   "max": 400
+  },
+  {
+   "code": "isolation",
+   "famille": "Toiture, façade, ouvertures",
+   "libelle": "Isolation de toiture",
+   "principal": true,
+   "bas": 20,
+   "haut": 70,
+   "unite": "m²",
+   "precision": "par l'intérieur, ou 80 à 150 € le m² par l'extérieur",
+   "ordre": "20 à 70 € le m² par l'intérieur, 80 à 150 € le m² par l'extérieur",
+   "defaut": 80,
+   "max": 300,
+   "estimPrecision": "par l'intérieur"
+  },
+  {
+   "code": "facade",
+   "famille": "Toiture, façade, ouvertures",
+   "libelle": "Isolation de façade avec crépi",
+   "principal": true,
+   "bas": 100,
+   "haut": 200,
+   "unite": "m²",
+   "precision": "le m²",
+   "ordre": "100 à 200 € le m²",
+   "defaut": 100,
+   "max": 400
+  },
+  {
+   "code": "facade",
+   "famille": "Toiture, façade, ouvertures",
+   "libelle": "Crépi sans isolation",
+   "bas": 35,
+   "haut": 120,
+   "unite": "m²",
+   "precision": "le m²",
+   "ordre": "35 à 120 € le m²"
+  },
+  {
+   "code": "facade",
+   "famille": "Toiture, façade, ouvertures",
+   "libelle": "Peinture de façade",
+   "bas": 20,
+   "haut": 40,
+   "unite": "m²",
+   "precision": "le m²",
+   "ordre": "20 à 40 € le m²"
+  },
+  {
+   "code": "facade",
+   "famille": "Toiture, façade, ouvertures",
+   "libelle": "Rejointoyage",
+   "bas": 40,
+   "haut": 75,
+   "unite": "m²",
+   "precision": "le m²",
+   "ordre": "40 à 75 € le m²"
+  },
+  {
+   "code": "chassis",
+   "famille": "Toiture, façade, ouvertures",
+   "libelle": "Châssis",
+   "principal": true,
+   "bas": 400,
+   "haut": 1300,
+   "unite": "fenêtre",
+   "precision": "par fenêtre posée",
+   "ordre": "400 à 1 300 € par fenêtre posée",
+   "defaut": 8,
+   "max": 40
+  },
+  {
+   "code": "chassis",
+   "famille": "Toiture, façade, ouvertures",
+   "libelle": "Porte de garage motorisée",
+   "bas": 750,
+   "haut": 3500,
+   "unite": "forfait",
+   "precision": "posée",
+   "ordre": "750 à 3 500 € posée"
+  },
+  {
+   "code": "protection_solaire",
+   "famille": "Toiture, façade, ouvertures",
+   "libelle": "Volets, stores, tentes solaires",
+   "surEtude": true
+  },
+  {
+   "code": "vitrerie",
+   "famille": "Toiture, façade, ouvertures",
+   "libelle": "Vitrerie, miroirs, verre",
+   "surEtude": true
+  },
+  {
+   "code": "humidite",
+   "famille": "Toiture, façade, ouvertures",
+   "libelle": "Humidité, caves et fissures",
+   "surEtude": true
+  },
+  {
+   "code": "nettoyage",
+   "famille": "Toiture, façade, ouvertures",
+   "libelle": "Nettoyage de toiture ou de façade",
+   "surEtude": true
+  },
+  {
+   "code": "solaire",
+   "famille": "Énergie et confort",
+   "libelle": "Panneaux solaires",
+   "principal": true,
+   "bas": 5000,
+   "haut": 9000,
+   "unite": "forfait",
+   "precision": "pour environ 10 panneaux",
+   "ordre": "5 000 à 9 000 € pour environ 10 panneaux"
+  },
+  {
+   "code": "pac",
+   "famille": "Énergie et confort",
+   "libelle": "Pompe à chaleur air-eau",
+   "principal": true,
+   "bas": 8000,
+   "haut": 18000,
+   "unite": "forfait",
+   "precision": "installée",
+   "ordre": "8 000 à 18 000 € installée"
+  },
+  {
+   "code": "chauffage",
+   "famille": "Énergie et confort",
+   "libelle": "Chaudière gaz à condensation",
+   "principal": true,
+   "bas": 2500,
+   "haut": 6000,
+   "unite": "forfait",
+   "precision": "installée",
+   "ordre": "2 500 à 6 000 € installée"
+  },
+  {
+   "code": "poele",
+   "famille": "Énergie et confort",
+   "libelle": "Poêle à pellets ou à bois",
+   "principal": true,
+   "bas": 1500,
+   "haut": 6000,
+   "unite": "forfait",
+   "precision": "installé",
+   "ordre": "1 500 à 6 000 € installé"
+  },
+  {
+   "code": "clim",
+   "famille": "Énergie et confort",
+   "libelle": "Climatisation murale",
+   "principal": true,
+   "bas": 1500,
+   "haut": 4500,
+   "unite": "forfait",
+   "precision": "posée",
+   "ordre": "1 500 à 4 500 € posée"
+  },
+  {
+   "code": "ventilation",
+   "famille": "Énergie et confort",
+   "libelle": "Ventilation (VMC)",
+   "principal": true,
+   "bas": 250,
+   "haut": 1000,
+   "unite": "forfait",
+   "precision": "simple flux, ou 2 000 à 9 000 € en double flux",
+   "ordre": "250 à 1 000 € en simple flux, 2 000 à 9 000 € en double flux"
+  },
+  {
+   "code": "borne",
+   "famille": "Énergie et confort",
+   "libelle": "Borne de recharge",
+   "principal": true,
+   "bas": 1200,
+   "haut": 4500,
+   "unite": "forfait",
+   "precision": "installée",
+   "ordre": "1 200 à 4 500 € installée"
+  },
+  {
+   "code": "electricite",
+   "famille": "Technique",
+   "libelle": "Électricité complète",
+   "principal": true,
+   "bas": 80,
+   "haut": 150,
+   "unite": "m²",
+   "precision": "le m² habitable, soit 10 000 à 22 000 € pour une maison de 100 à 150 m²",
+   "ordre": "80 à 150 € le m² habitable, soit 10 000 à 22 000 € pour une maison de 100 à 150 m²",
+   "defaut": 120,
+   "max": 400
+  },
+  {
+   "code": "electricite",
+   "famille": "Technique",
+   "libelle": "Mise en conformité électrique",
+   "bas": 1000,
+   "haut": 7000,
+   "unite": "forfait",
+   "precision": "",
+   "ordre": "1 000 à 7 000 €"
+  },
+  {
+   "code": "alarme",
+   "famille": "Technique",
+   "libelle": "Alarme",
+   "principal": true,
+   "bas": 1500,
+   "haut": 3500,
+   "unite": "forfait",
+   "precision": "pour un système filaire complet",
+   "ordre": "1 500 à 3 500 € pour un système filaire complet"
+  },
+  {
+   "code": "plomberie",
+   "famille": "Technique",
+   "libelle": "Plomberie, sanitaires, radiateurs",
+   "surEtude": true
+  },
+  {
+   "code": "citerne",
+   "famille": "Technique",
+   "libelle": "Citerne (mazout, eau de pluie)",
+   "surEtude": true
+  },
+  {
+   "code": "egouttage",
+   "famille": "Technique",
+   "libelle": "Égouttage, fosse septique, épuration",
+   "surEtude": true
+  },
+  {
+   "code": "maconnerie",
+   "famille": "Gros œuvre",
+   "libelle": "Maçonnerie et gros œuvre",
+   "surEtude": true
+  },
+  {
+   "code": "demolition",
+   "famille": "Gros œuvre",
+   "libelle": "Démolition, vidage et évacuation",
+   "surEtude": true
+  },
+  {
+   "code": "amiante",
+   "famille": "Gros œuvre",
+   "libelle": "Désamiantage",
+   "surEtude": true
+  },
+  {
+   "code": "exterieur",
+   "famille": "Extérieur",
+   "libelle": "Terrasse en bois ou composite",
+   "principal": true,
+   "bas": 50,
+   "haut": 150,
+   "unite": "m²",
+   "precision": "le m²",
+   "ordre": "50 à 150 € le m²",
+   "defaut": 30,
+   "max": 300
+  },
+  {
+   "code": "exterieur",
+   "famille": "Extérieur",
+   "libelle": "Terrasse en dalles ou carrelage",
+   "bas": 40,
+   "haut": 180,
+   "unite": "m²",
+   "precision": "le m²",
+   "ordre": "40 à 180 € le m²"
+  },
+  {
+   "code": "exterieur",
+   "famille": "Extérieur",
+   "libelle": "Allée en pavés (klinkers)",
+   "bas": 40,
+   "haut": 90,
+   "unite": "m²",
+   "precision": "le m²",
+   "ordre": "40 à 90 € le m²"
+  },
+  {
+   "code": "exterieur",
+   "famille": "Extérieur",
+   "libelle": "Allée en gravier",
+   "bas": 50,
+   "haut": 100,
+   "unite": "m²",
+   "precision": "pour une allée carrossable",
+   "ordre": "50 à 100 € le m² pour une allée carrossable"
+  },
+  {
+   "code": "jardin",
+   "famille": "Extérieur",
+   "libelle": "Aménagement de jardin",
+   "principal": true,
+   "bas": 30,
+   "haut": 150,
+   "unite": "m²",
+   "precision": "selon le niveau de finition",
+   "ordre": "30 à 150 € le m² selon le niveau de finition",
+   "defaut": 100,
+   "max": 1000
+  },
+  {
+   "code": "cloture",
+   "famille": "Extérieur",
+   "libelle": "Clôture",
+   "principal": true,
+   "bas": 45,
+   "haut": 130,
+   "unite": "mètre",
+   "precision": "en grillage rigide, ou 150 à 400 € en aluminium",
+   "ordre": "45 à 130 € le mètre en grillage rigide, 150 à 400 € en aluminium",
+   "defaut": 30,
+   "max": 300,
+   "estimPrecision": "en grillage rigide"
+  },
+  {
+   "code": "cloture",
+   "famille": "Extérieur",
+   "libelle": "Portail coulissant",
+   "bas": 2000,
+   "haut": 5000,
+   "unite": "forfait",
+   "precision": "posé",
+   "ordre": "2 000 à 5 000 € posé"
+  },
+  {
+   "code": "carport",
+   "famille": "Extérieur",
+   "libelle": "Pergola",
+   "principal": true,
+   "bas": 150,
+   "haut": 700,
+   "unite": "m²",
+   "precision": "le m²",
+   "ordre": "150 à 700 € le m²",
+   "defaut": 15,
+   "max": 80
+  },
+  {
+   "code": "arbres",
+   "famille": "Extérieur",
+   "libelle": "Abattage d'arbre",
+   "principal": true,
+   "bas": 200,
+   "haut": 2500,
+   "unite": "forfait",
+   "precision": "selon la hauteur",
+   "ordre": "200 à 2 500 € selon la hauteur"
+  },
+  {
+   "code": "arbres",
+   "famille": "Extérieur",
+   "libelle": "Élagage",
+   "bas": 90,
+   "haut": 600,
+   "unite": "forfait",
+   "precision": "par arbre",
+   "ordre": "90 à 600 € par arbre"
+  },
+  {
+   "code": "ferronnerie",
+   "famille": "Extérieur",
+   "libelle": "Ferronnerie, garde-corps, escalier métal",
+   "surEtude": true
+  },
+  {
+   "code": "piscine",
+   "famille": "Extérieur",
+   "libelle": "Piscine enterrée",
+   "principal": true,
+   "bas": 15000,
+   "haut": 60000,
+   "unite": "forfait",
+   "precision": "",
+   "ordre": "15 000 à 60 000 €"
+  }
+ ]
+}
