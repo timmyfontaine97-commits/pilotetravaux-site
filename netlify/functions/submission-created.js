@@ -15,6 +15,7 @@
    Sans clé, la fonction ne fait rien : le site fonctionne comme avant.
    ========================================================= */
 
+const ENTETE = "https://pilotetravaux.be/assets/email-entete.png";
 const EXPEDITEUR = process.env.EXPEDITEUR_EMAIL || "contact@pilotetravaux.be";
 
 const esc = (t) => String(t == null ? "" : t)
@@ -47,7 +48,7 @@ function textes(d) {
     "Le plus dur est fait : vous avez commencé.",
     "",
     "Votre projet est bien arrivé chez moi" + (travaux || commune ? " (" + [travaux, commune].filter(Boolean).join(", ") + ")" : "") + ".",
-    "Cet e-mail part tout seul. La suite, non : c'est moi, Timmy, qui lis votre demande.",
+    "Ce message part tout seul. La suite, non : c'est moi, Timmy, qui lis votre demande.",
     "",
     "LA SUITE",
     ...etapes.map((e, i) => (i + 1) + ". " + e[0] + ". " + e[1]),
@@ -67,60 +68,63 @@ function textes(d) {
     "Vous recevez cet e-mail parce que vous avez envoyé une demande sur pilotetravaux.be."
   ].join("\n");
 
+  /* Fonds : toujours bgcolor + background-color. Certaines messageries effacent « background »,
+     et un texte blanc sans son fond devient invisible. */
   const F = "font-family:Helvetica,Arial,sans-serif;";
+  const fond = (c) => ' bgcolor="' + c + '" style="background-color:' + c + ";";
+  const T = '<table role="presentation" border="0" cellpadding="0" cellspacing="0"';
+  const pastille = (i) =>
+    T + '><tr><td width="34" height="34" align="center" valign="middle"' + fond(i === 0 ? "#F97316" : "#0A1A2F") + F +
+    "font-size:16px;line-height:34px;font-weight:700;border-radius:17px;color:" + (i === 0 ? "#0A1A2F" : "#FFFFFF") + '">' + (i === 0 ? "&#10003;" : i + 1) + "</td></tr></table>";
   const ligneEtape = (e, i) =>
-    '<tr><td width="44" valign="top" style="padding:0 0 18px">' +
-      '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="30" height="30" align="center" valign="middle" style="' + F +
-      "font-size:15px;font-weight:700;border-radius:15px;" +
-      (i === 0 ? "background:#F97316;color:#0A1A2F" : "background:#E7EDF2;color:#0A1A2F") + '">' + (i === 0 ? "&#10003;" : i + 1) + "</td></tr></table></td>" +
-    '<td valign="top" style="' + F + 'padding:3px 0 18px;font-size:15px;line-height:1.5;color:#4A5260"><strong style="font-size:16px;color:#0A1A2F">' + esc(e[0]) + "</strong><br>" + esc(e[1]) + "</td></tr>";
+    '<tr><td width="50" valign="top" style="padding:0 0 20px">' + pastille(i) + "</td>" +
+    '<td valign="top" style="' + F + 'padding:5px 0 20px;font-size:15px;line-height:1.55;color:#4A5260"><strong style="font-size:17px;color:#0A1A2F">' + esc(e[0]) + "</strong><br>" + esc(e[1]) + "</td></tr>";
   const bouton = (c) =>
-    '<tr><td style="padding:0 0 10px"><a href="' + esc(wa(c[1])) + '" style="' + F +
-    'display:block;padding:14px 18px;border:2px solid #0A1A2F;border-radius:10px;background:#FFFFFF;color:#0A1A2F;font-size:16px;font-weight:700;text-decoration:none;text-align:center">' + esc(c[0]) + "</a></td></tr>";
+    '<tr><td style="padding:0 0 12px">' + T + ' width="100%"><tr><td align="center"' + fond("#F97316") + 'border-radius:10px"><a href="' + esc(wa(c[1])) + '" style="' + F +
+    'display:block;padding:15px 18px;color:#0A1A2F;font-size:17px;font-weight:700;text-decoration:none">' + esc(c[0]) + "</a></td></tr></table></td></tr>";
 
   const html =
     '<!DOCTYPE html><html lang="fr-BE"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(sujet) + "</title></head>" +
-    '<body style="margin:0;padding:0;background:#F1ECE3">' +
-    '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + esc(apercu) + "</div>" +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1ECE3"><tr><td align="center" style="padding:20px 10px">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border-radius:14px;overflow:hidden">' +
+    '<body bgcolor="#F1ECE3" style="margin:0;padding:0;background-color:#F1ECE3">' +
+    '<div style="display:none;max-height:0;overflow:hidden">' + esc(apercu) + "</div>" +
+    T + ' width="100%"' + fond("#F1ECE3") + '"><tr><td align="center" style="padding:20px 10px">' +
+    T + ' width="100%"' + fond("#FFFFFF") + 'max-width:560px;border-radius:14px;overflow:hidden">' +
 
-    '<tr><td style="background:#0A1A2F;padding:26px 26px 30px">' +
-      '<p style="' + F + 'margin:0 0 26px;font-size:14px;font-weight:800;letter-spacing:.14em;color:#FFFFFF">PILOTE<span style="color:#F97316">.</span> TRAVAUX</p>' +
-      '<p style="' + F + 'margin:0;font-size:29px;line-height:1.2;font-weight:800;color:#FFFFFF">Le plus dur est fait.<br><span style="color:#F97316">Vous avez commencé.</span></p>' +
+    "<tr><td" + fond("#0A1A2F") + 'padding:0;line-height:0"><img src="' + ENTETE + '" width="560" alt="PILOTE TRAVAUX" style="display:block;width:100%;height:auto;border:0;' + F + 'font-size:18px;font-weight:700;line-height:1.4;color:#FFFFFF"></td></tr>' +
+    "<tr><td" + fond("#0A1A2F") + 'padding:22px 26px 30px">' +
+      '<p style="' + F + 'margin:0;font-size:30px;line-height:1.2;font-weight:800;color:#FFFFFF">Le plus dur est fait.<br><span style="color:#F97316">Vous avez commencé.</span></p>' +
     "</td></tr>" +
 
-    '<tr><td style="' + F + 'padding:26px 26px 6px;font-size:16px;line-height:1.6;color:#0A1A2F">' +
+    '<tr><td style="' + F + 'padding:28px 26px 6px;font-size:17px;line-height:1.6;color:#0A1A2F">' +
       '<p style="margin:0 0 14px">Bonjour' + (nom ? " " + esc(nom) : "") + ",</p>" +
-      '<p style="margin:0 0 14px">Votre projet est bien arrivé chez moi. Cet e-mail part tout seul. La suite, non&nbsp;: c\'est moi, Timmy, qui lis votre demande.</p>' +
+      '<p style="margin:0 0 18px">Votre projet est bien arrivé chez moi. Ce message part tout seul. La suite, non&nbsp;: c\'est moi, Timmy, qui lis votre demande.</p>' +
       (travaux || commune
-        ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 8px"><tr><td style="' + F + 'background:#F1ECE3;border-radius:10px;padding:14px 18px;font-size:15px;line-height:1.5;color:#0A1A2F"><span style="font-size:13px;color:#4A5260">Votre projet</span><br><strong>' +
+        ? T + ' width="100%"><tr><td width="6"' + fond("#F97316") + 'font-size:0">&nbsp;</td><td' + fond("#F1ECE3") + F + 'padding:16px 18px;font-size:16px;line-height:1.5;color:#0A1A2F"><span style="font-size:13px;color:#4A5260">Votre projet</span><br><strong style="font-size:18px">' +
           esc(travaux || "Travaux") + "</strong>" + (commune ? "<br>" + esc(commune) : "") + "</td></tr></table>"
         : "") +
     "</td></tr>" +
 
-    '<tr><td style="padding:18px 26px 4px">' +
-      '<p style="' + F + 'margin:0 0 16px;font-size:19px;font-weight:800;color:#0A1A2F">La suite</p>' +
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + etapes.map(ligneEtape).join("") + "</table>" +
+    '<tr><td style="padding:26px 26px 6px">' +
+      '<p style="' + F + 'margin:0 0 18px;font-size:21px;font-weight:800;color:#0A1A2F">La suite, étape par étape</p>' +
+      T + ' width="100%">' + etapes.map(ligneEtape).join("") + "</table>" +
     "</td></tr>" +
 
-    '<tr><td style="background:#FFF4EB;padding:24px 26px 16px">' +
-      '<p style="' + F + 'margin:0 0 4px;font-size:19px;font-weight:800;color:#0A1A2F">Qu\'est-ce qui compte le plus pour vous&nbsp;?</p>' +
-      '<p style="' + F + 'margin:0 0 16px;font-size:15px;line-height:1.5;color:#4A5260">Touchez une réponse&nbsp;: le message WhatsApp s\'écrit tout seul, il ne reste qu\'à l\'envoyer. Vous préférez l\'e-mail&nbsp;? Répondez simplement à celui-ci.</p>' +
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + choix.map(bouton).join("") + "</table>" +
+    "<tr><td" + fond("#0A1A2F") + 'padding:28px 26px 18px">' +
+      '<p style="' + F + 'margin:0 0 8px;font-size:21px;line-height:1.3;font-weight:800;color:#FFFFFF">Qu\'est-ce qui compte le plus pour vous&nbsp;?</p>' +
+      '<p style="' + F + 'margin:0 0 18px;font-size:15px;line-height:1.55;color:#DCE9F3">Touchez une réponse&nbsp;: le message WhatsApp s\'écrit tout seul, il ne reste qu\'à l\'envoyer. Vous pouvez aussi répondre à cet e-mail.</p>' +
+      T + ' width="100%">' + choix.map(bouton).join("") + "</table>" +
     "</td></tr>" +
 
-    '<tr><td style="' + F + 'padding:24px 26px 26px;font-size:15px;line-height:1.6;color:#4A5260">' +
+    '<tr><td style="' + F + 'padding:26px 26px 26px;font-size:15px;line-height:1.6;color:#4A5260">' +
       '<p style="margin:0 0 14px">En attendant, vous pouvez lire <a href="' + guide + '" style="color:#0E7C86;font-weight:700">comment bien préparer son projet</a>.</p>' +
       '<p style="margin:0">C\'est gratuit pour vous&nbsp;: si vous signez le devis de l\'artisan, c\'est lui qui rémunère PILOTE. PILOTE ne réalise pas les travaux.</p>' +
     "</td></tr>" +
 
-    '<tr><td style="background:#0A1A2F;padding:26px">' +
-      '<p style="' + F + 'margin:0 0 14px;font-size:19px;line-height:1.35;font-weight:800;color:#FFFFFF">Vous ouvrez la porte,<br>on s\'occupe du reste.</p>' +
-      '<p style="' + F + 'margin:0;font-size:15px;line-height:1.7;color:#DCE9F3"><strong style="color:#FFFFFF">Timmy, PILOTE</strong><br>' +
-      '<a href="tel:+32472115176" style="color:#DCE9F3">+32&nbsp;472&nbsp;11&nbsp;51&nbsp;76</a><br>' +
-      '<a href="https://pilotetravaux.be" style="color:#DCE9F3">pilotetravaux.be</a> &nbsp;|&nbsp; <a href="https://www.facebook.com/pilotetravaux" style="color:#DCE9F3">Facebook</a></p>' +
-    "</td></tr></table>" +
+    '<tr><td style="padding:0 26px 28px">' + T + ' width="100%"><tr><td' + fond("#F1ECE3") + F + 'padding:20px;border-radius:10px;font-size:16px;line-height:1.7;color:#0A1A2F">' +
+      '<strong style="font-size:19px;line-height:1.35">Vous ouvrez la porte,<br>on s\'occupe du reste.</strong><br>' +
+      'Timmy, PILOTE<br><a href="tel:+32472115176" style="color:#0E7C86">+32&nbsp;472&nbsp;11&nbsp;51&nbsp;76</a><br>' +
+      '<a href="https://pilotetravaux.be" style="color:#0E7C86">pilotetravaux.be</a> &nbsp;|&nbsp; <a href="https://www.facebook.com/pilotetravaux" style="color:#0E7C86">Facebook</a>' +
+    "</td></tr></table></td></tr></table>" +
 
     '<p style="' + F + 'max-width:520px;margin:16px auto 0;font-size:12px;line-height:1.5;color:#5B6370">PILOTE TRAVAUX, Fonds Sainte-Julienne 4, 4602 Cheratte. Vous recevez cet e-mail parce que vous avez envoyé une demande sur pilotetravaux.be.</p>' +
     "</td></tr></table></body></html>";
