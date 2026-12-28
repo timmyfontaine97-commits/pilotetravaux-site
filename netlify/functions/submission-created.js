@@ -68,14 +68,16 @@ function textes(d) {
     "Vous recevez cet e-mail parce que vous avez envoyé une demande sur pilotetravaux.be."
   ].join("\n");
 
-  /* Fonds : toujours bgcolor + background-color. Certaines messageries effacent « background »,
+  /* Mode sombre de Gmail : il inverse les couleurs, mais jamais les images. Le titre blanc sur bleu
+     est donc dans l'image d'en-tête, et tout le reste est en texte foncé sur fond clair.
+     Fonds : toujours bgcolor + background-color. Certaines messageries effacent « background »,
      et un texte blanc sans son fond devient invisible. */
   const F = "font-family:Helvetica,Arial,sans-serif;";
   const fond = (c) => ' bgcolor="' + c + '" style="background-color:' + c + ";";
   const T = '<table role="presentation" border="0" cellpadding="0" cellspacing="0"';
   const pastille = (i) =>
-    T + '><tr><td width="34" height="34" align="center" valign="middle"' + fond(i === 0 ? "#F97316" : "#0A1A2F") + F +
-    "font-size:16px;line-height:34px;font-weight:700;border-radius:17px;color:" + (i === 0 ? "#0A1A2F" : "#FFFFFF") + '">' + (i === 0 ? "&#10003;" : i + 1) + "</td></tr></table>";
+    T + '><tr><td width="34" height="34" align="center" valign="middle"' + fond(i === 0 ? "#F97316" : "#FFE0C7") + F +
+    "font-size:16px;line-height:34px;font-weight:700;border-radius:17px;color:#0A1A2F\">" + (i === 0 ? "&#10003;" : i + 1) + "</td></tr></table>";
   const ligneEtape = (e, i) =>
     '<tr><td width="50" valign="top" style="padding:0 0 20px">' + pastille(i) + "</td>" +
     '<td valign="top" style="' + F + 'padding:5px 0 20px;font-size:15px;line-height:1.55;color:#4A5260"><strong style="font-size:17px;color:#0A1A2F">' + esc(e[0]) + "</strong><br>" + esc(e[1]) + "</td></tr>";
@@ -90,11 +92,7 @@ function textes(d) {
     T + ' width="100%"' + fond("#F1ECE3") + '"><tr><td align="center" style="padding:20px 10px">' +
     T + ' width="100%"' + fond("#FFFFFF") + 'max-width:560px;border-radius:14px;overflow:hidden">' +
 
-    "<tr><td" + fond("#0A1A2F") + 'padding:0;line-height:0"><img src="' + ENTETE + '" width="560" alt="PILOTE TRAVAUX" style="display:block;width:100%;height:auto;border:0;' + F + 'font-size:18px;font-weight:700;line-height:1.4;color:#FFFFFF"></td></tr>' +
-    "<tr><td" + fond("#0A1A2F") + 'padding:22px 26px 30px">' +
-      '<p style="' + F + 'margin:0;font-size:30px;line-height:1.2;font-weight:800;color:#FFFFFF">Le plus dur est fait.<br><span style="color:#F97316">Vous avez commencé.</span></p>' +
-    "</td></tr>" +
-
+    "<tr><td" + fond("#0A1A2F") + 'padding:0;line-height:0"><img src="' + ENTETE + '" width="560" alt="PILOTE TRAVAUX. Le plus dur est fait. Vous avez commencé." style="display:block;width:100%;height:auto;border:0;' + F + 'font-size:18px;font-weight:700;line-height:1.4;color:#FFFFFF"></td></tr>' +
     '<tr><td style="' + F + 'padding:28px 26px 6px;font-size:17px;line-height:1.6;color:#0A1A2F">' +
       '<p style="margin:0 0 14px">Bonjour' + (nom ? " " + esc(nom) : "") + ",</p>" +
       '<p style="margin:0 0 18px">Votre projet est bien arrivé chez moi. Ce message part tout seul. La suite, non&nbsp;: c\'est moi, Timmy, qui lis votre demande.</p>' +
@@ -109,9 +107,9 @@ function textes(d) {
       T + ' width="100%">' + etapes.map(ligneEtape).join("") + "</table>" +
     "</td></tr>" +
 
-    "<tr><td" + fond("#0A1A2F") + 'padding:28px 26px 18px">' +
-      '<p style="' + F + 'margin:0 0 8px;font-size:21px;line-height:1.3;font-weight:800;color:#FFFFFF">Qu\'est-ce qui compte le plus pour vous&nbsp;?</p>' +
-      '<p style="' + F + 'margin:0 0 18px;font-size:15px;line-height:1.55;color:#DCE9F3">Touchez une réponse&nbsp;: le message WhatsApp s\'écrit tout seul, il ne reste qu\'à l\'envoyer. Vous pouvez aussi répondre à cet e-mail.</p>' +
+    "<tr><td" + fond("#FFF1E6") + 'padding:28px 26px 18px">' +
+      '<p style="' + F + 'margin:0 0 8px;font-size:21px;line-height:1.3;font-weight:800;color:#0A1A2F">Qu\'est-ce qui compte le plus pour vous&nbsp;?</p>' +
+      '<p style="' + F + 'margin:0 0 18px;font-size:15px;line-height:1.55;color:#4A5260">Touchez une réponse&nbsp;: le message WhatsApp s\'écrit tout seul, il ne reste qu\'à l\'envoyer. Vous pouvez aussi répondre à cet e-mail.</p>' +
       T + ' width="100%">' + choix.map(bouton).join("") + "</table>" +
     "</td></tr>" +
 
