@@ -210,7 +210,7 @@
     if (choisies.length >= 3) {
       h += '<div class="maison-coordination">' +
         "<h4>Votre projet touche plusieurs métiers</h4>" +
-        "<p>La coordination de chantier peut vous faire gagner du temps&nbsp;: PILOTE organise les artisans pour que tout s'enchaîne. Forfait annoncé à l'avance, 350&nbsp;€ + 250&nbsp;€ par corps de métier (850&nbsp;€ pour 2 métiers, 1&nbsp;100&nbsp;€ pour 3). La visite technique (150 ou 250&nbsp;€) est déduite du forfait.</p>" +
+        "<p>La coordination de chantier peut vous faire gagner du temps&nbsp;: PILOTE organise les artisans pour que tout s'enchaîne. Prix fixe sur devis, à partir de 1&nbsp;500&nbsp;€. La visite technique (150 ou 250&nbsp;€) est déduite du prix.</p>" +
         '<a class="btn btn--ghost btn--small" href="/coordination/">Découvrir la coordination</a>' +
         "</div>";
     }
