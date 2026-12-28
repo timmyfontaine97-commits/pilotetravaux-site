@@ -1352,6 +1352,7 @@ details.tous-travaux[open] .faq-icon { transform: rotate(45deg); }
 .art-calcul__resultat strong { color: var(--white); font-size: 1.2rem; font-variant-numeric: tabular-nums; }
 .art-calcul__note { margin: 0; font-size: 0.88rem; color: var(--ink-300); }
 .art-plus { margin-top: 28px; }
+@media (min-width: 700px) { .art-plus--quatre { grid-template-columns: repeat(2, 1fr); } }
 .art-etapes { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: none; }
 .art-etapes li { background: var(--navy-800); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 10px; align-content: start; }
 .art-etapes__delai { font-size: 1.6rem; font-weight: 900; color: var(--orange); font-variant-numeric: tabular-nums; }
