@@ -3,8 +3,7 @@
    Navigation, menu mobile, apparition au scroll, emplacements photos,
    avis et réalisations (fichiers donnees/*.json), formulaire en étapes
    de la page coordination (Netlify Forms).
-   Pas de cookie, pas de bannière : la mesure d'audience GoatCounter
-   n'en dépose aucun.
+   La mesure des visites est dans mesure.js, seulement avec accord.
    ========================================================= */
 (function () {
   "use strict";
@@ -115,6 +114,14 @@
       new IntersectionObserver(function (entrees) {
         entrees.forEach(function (en) { wa.classList.toggle("sur-formulaire", en.isIntersecting); });
       }, { threshold: 0.05 }).observe(formulaires[0]);
+    }
+    // Sur mobile, il ne recouvre pas les deux cartes de choix de l'accueil
+    var choix = document.querySelector(".portes");
+    if ("IntersectionObserver" in window && choix) {
+      wa.classList.add("sur-choix");
+      new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (en) { wa.classList.toggle("sur-choix", en.isIntersecting); });
+      }).observe(choix);
     }
   }
 
@@ -239,7 +246,7 @@
   d.addEventListener("click", function (e) {
     if (e.target === d || e.target.closest("[data-fermer-choix]")) { noter(); d.close(); }
     var c = e.target.closest("[data-choix]");
-    if (c) { noter(); if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "choix-accueil-" + c.getAttribute("data-choix"), event: true }); }
+    if (c) noter();
   });
   d.addEventListener("cancel", noter);
 })();

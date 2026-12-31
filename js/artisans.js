@@ -108,9 +108,9 @@
   var champ = bloc.querySelector("input");
   var sortie = bloc.querySelector("#resultatCommission");
   var TRANCHES = [
-    { jusqua: 20000, std: 0.03, label: 0.025 },
-    { jusqua: 50000, std: 0.02, label: 0.0175 },
-    { jusqua: Infinity, std: 0.01, label: 0.01 }
+    { jusqua: 20000, std: 0.03 },
+    { jusqua: 50000, std: 0.02 },
+    { jusqua: Infinity, std: 0.01 }
   ];
   var euros = function (n) { return Math.round(n).toLocaleString("fr-BE").replace(/\s/g, "\u00a0") + "\u00a0€"; };
   var calcul = function (montant, cle) {
@@ -124,7 +124,7 @@
   var maj = function () {
     var m = parseFloat(String(champ.value).replace(/[^\d,.]/g, "").replace(",", "."));
     if (!(m > 0)) { sortie.textContent = "Indiquez le montant du devis signé."; return; }
-    sortie.innerHTML = "Taux standard\u00a0: <strong>" + euros(calcul(m, "std")) + "</strong><br />Artisan PILOTE\u00a0: <strong>" + euros(calcul(m, "label")) + "</strong>";
+    sortie.innerHTML = "Votre commission\u00a0: <strong>" + euros(calcul(m, "std")) + "</strong>";
   };
   champ.addEventListener("input", maj);
   maj();

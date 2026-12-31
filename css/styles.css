@@ -476,6 +476,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .legal-table { width: 100%; border-collapse: collapse; margin: 18px 0 26px; font-size: 0.92rem; }
 .legal-table th, .legal-table td { text-align: left; padding: 12px 14px; border: 1px solid var(--line); color: var(--ink-200); vertical-align: top; }
 .legal-table th { background: var(--navy-800); color: var(--ink-100); font-weight: 700; }
+@media (max-width: 760px) { .legal-table { display: block; overflow-x: auto; } }
 .legal-fill { color: var(--orange); font-weight: 600; }
 
 /* ---------- Reveal au scroll ---------- */
@@ -508,7 +509,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
   --ink-200: #46525F;
   --ink-300: #6A7585;
   --ink-400: #8A94A2;
-  --cyan: #0E7C86;
+  --cyan: #0B6F78;
   --cyan-soft: rgba(14, 124, 134, 0.12);
 }
 .section--light.section--line { border-top-color: rgba(10, 26, 47, 0.10); }
@@ -1008,7 +1009,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .q-sortie__texte { margin-top: 18px; font-size: 1.08rem; color: var(--ink-100); }
 .q-confirmation__coche { width: 64px; height: 64px; border-radius: 50%; background: var(--cyan); color: #04262a; display: grid; place-items: center; margin-bottom: 20px; }
 .q-confirmation__coche svg { width: 34px; height: 34px; }
-@media (max-width: 760px) { .wa-fab.sur-formulaire { opacity: 0; pointer-events: none; transform: translateY(20px); } }
+@media (max-width: 760px) { .wa-fab.sur-formulaire, .wa-fab.sur-choix { opacity: 0; pointer-events: none; transform: translateY(20px); } }
 /* Formulaire artisans */
 .form-artisan .field { margin-top: 18px; border: 0; padding: 0; }
 .form-artisan legend, .form-artisan label:not(.option):not(.q-pastille):not(.consent):not(.photo-artisan) { display: block; font-weight: 700; color: var(--white); margin-bottom: 8px; }
@@ -1352,6 +1353,7 @@ details.tous-travaux[open] .faq-icon { transform: rotate(45deg); }
 .art-calcul__resultat strong { color: var(--white); font-size: 1.2rem; font-variant-numeric: tabular-nums; }
 .art-calcul__note { margin: 0; font-size: 0.88rem; color: var(--ink-300); }
 .art-plus { margin-top: 28px; }
+@media (min-width: 700px) { .art-plus--quatre { grid-template-columns: repeat(2, 1fr); } }
 .art-etapes { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: none; }
 .art-etapes li { background: var(--navy-800); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 10px; align-content: start; }
 .art-etapes__delai { font-size: 1.6rem; font-weight: 900; color: var(--orange); font-variant-numeric: tabular-nums; }
@@ -1384,3 +1386,14 @@ details.tous-travaux[open] .faq-icon { transform: rotate(45deg); }
 @media (max-width: 760px) { .garanties__liste { grid-template-columns: 1fr; } }
 .art-carte .liste-coches { margin: 10px 0 0; display: grid; gap: 6px; }
 .art-carte .liste-coches li, .art-score li > span:first-child { color: var(--ink-100); }
+
+/* Accord pour compter les visites (mesure.js) */
+.mesure { padding: 16px 18px; bottom: calc(12px + env(safe-area-inset-bottom)); }
+.mesure .cookie-actions { margin-top: 12px; flex-wrap: nowrap; }
+.mesure .cookie-actions .btn { min-width: 0; padding: 11px 14px; justify-content: center; }
+.mesure-ouverte .wa-fab, .q-en-cours .mesure { opacity: 0; pointer-events: none; }
+.q-en-cours .mesure { display: none; }
+.footer__pres { margin-top: 28px; }
+.footer__pres a { color: var(--ink-100); text-decoration: underline; }
+/* Textes orange lisibles sur fond clair */
+.section--light .art-etapes__delai, .section--light .badge--orange { color: #B84A06; }

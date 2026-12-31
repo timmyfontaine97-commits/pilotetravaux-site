@@ -922,7 +922,6 @@
         envoiEtat = "ok";
         try { localStorage.removeItem(CLE); } catch (e) {}
         DB.vider();
-        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "questionnaire-envoye", title: "Questionnaire envoyé", event: true });
         afficher(true);
       })
       .catch(function () {
